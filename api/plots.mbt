@@ -67,13 +67,15 @@ fn diagram(o : Map[String, Json]) -> Json raise Error {
     })
     let values = @frame.sections(model, load, s, bar, x)
     let critical = @frame.critical_sections(model, load, s, bar)
-    emitted += values.length() + critical.length()
+    let motion = @frame.motion_sections(model, load, s, bar)
+    emitted += values.length() + critical.length() + motion.length()
     guard emitted <= 131072 else { raise Input("too many section results") }
     results.push({
       "bar": Json(bar),
       "x": Json(x),
       "values": Json(values),
       "critical": Json(critical),
+      "motion": Json(motion),
     })
   }
   {

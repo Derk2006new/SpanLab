@@ -14,6 +14,8 @@ pub fn length(Model, Int32) -> Double raise
 
 pub fn local_stiffness(Model, Int32, condensed? : Bool) -> Array[Double] raise
 
+pub fn motion_sections(Model, Load, Solution, Int32) -> Array[Motion] raise
+
 pub fn prepare(Model) -> System raise
 
 pub fn section(Model, Load, Solution, Int32, Double, right? : Bool) -> Section raise
@@ -79,6 +81,16 @@ pub(all) struct Model {
 } derive(ToJson, @json.FromJson)
 pub fn Model::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Model::to_json(Self) -> Json
+
+pub(all) struct Motion {
+  x : Double
+  u : Double
+  v : Double
+  rotation : Double
+  dx : Double
+  dy : Double
+} derive(ToJson)
+pub fn Motion::to_json(Self) -> Json
 
 pub(all) struct Nodal {
   dof : Int32

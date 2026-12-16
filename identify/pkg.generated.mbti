@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/identify"
+
+import {
+  "local/spanlab/frame",
+  "local/spanlab/study",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn infer(@frame.Model, Array[@study.Case], Array[@study.Probe], Array[Reading], Array[@study.Probe], known? : @frame.Load) -> Inference raise
+
+pub fn prepare(@frame.Model, Array[@study.Case], Array[@study.Probe], known? : @frame.Load) -> Instrumentation raise
+
+// Errors
+pub(all) suberror IdentificationError {
+  InvalidReading(String)
+  NotObservable(String)
+  BadFit(String)
+}
+
+// Types and methods
+pub(all) struct Diagnostic {
+  name : String
+  measured : Double
+  predicted : Double
+  residual : Double
+  standardized : Double
+  leverage : Double
+  deleted_prediction : Double?
+} derive(ToJson)
+pub fn Diagnostic::to_json(Self) -> Json
+
+pub(all) struct Estimate {
+  name : String
+  scale : Double
+  standard_error : Double
+} derive(ToJson)
+pub fn Estimate::to_json(Self) -> Json
+
+pub(all) struct Fit {
+  estimates : Array[Estimate]
+  sensors : Array[Diagnostic]
+  covariance : Array[Array[Double]]
+  reconstructed : @frame.Load
+  chi_square : Double
+  degrees_of_freedom : Int32
+  scaled_min_pivot : Double
+} derive(ToJson)
+pub fn Fit::contrast(Self, Array[Double]) -> (Double, Double) raise
+pub fn Fit::to_json(Self) -> Json
+
+pub(all) struct Inference {
+  fit : Fit
+  targets : Array[@study.Probe]
+  mean : Array[Double]
+  standard_error : Array[Double]
+  covariance : Array[Array[Double]]
+} derive(ToJson)
+pub fn Inference::to_json(Self) -> Json
+
+pub struct Instrumentation {
+  // private fields
+}
+pub fn Instrumentation::fit(Self, Array[Reading]) -> Fit raise
+
+pub(all) struct Reading {
+  name : String
+  value : Double
+  sigma : Double
+} derive(ToJson, @json.FromJson)
+pub fn Reading::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Reading::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

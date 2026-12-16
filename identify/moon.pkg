@@ -1,0 +1,5 @@
+import {
+  "moonbitlang/core/json",
+  "local/spanlab/frame",
+  "local/spanlab/study",
+}

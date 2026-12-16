@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/exchange"
+
+import {
+  "local/spanlab/frame",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn read_msh(String, length_scale? : Double, discard_results? : Bool) -> Mesh raise
+
+// Errors
+pub(all) suberror MeshError {
+  BadMesh(String)
+  Assignment(String)
+  ExportError(String)
+}
+
+// Types and methods
+pub(all) struct Mesh {
+  nodes : Array[@frame.Node]
+  ids : Array[Int32]
+  bars : Array[(Int32, Int32)]
+  elements : Array[Int32]
+  groups : Array[Int32]
+  entities : Array[Int32]
+  point_groups : Map[Int32, Array[Int32]]
+  point_names : Map[Int32, String]
+  line_names : Map[Int32, String]
+}
+pub fn Mesh::line_force(Self, Int32, Double, Double) -> Array[@frame.Line] raise
+pub fn Mesh::model(Self, Array[Property], Array[Restraint]) -> @frame.Model raise
+pub fn Mesh::point_force(Self, Int32, Double, Double, per_node? : Bool) -> Array[@frame.Nodal] raise
+pub fn Mesh::write_msh(Self, result? : @frame.Solution) -> String raise
+
+pub(all) struct Property {
+  group : Int32
+  e : Double
+  area : Double
+  inertia : Double
+  density : Double
+  truss : Bool
+} derive(ToJson, @json.FromJson)
+pub fn Property::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Property::to_json(Self) -> Json
+
+pub(all) struct Restraint {
+  group : Int32
+  dx : Bool
+  dy : Bool
+  rz : Bool
+} derive(ToJson, @json.FromJson)
+pub fn Restraint::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Restraint::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

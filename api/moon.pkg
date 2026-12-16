@@ -1,0 +1,17 @@
+import {
+  "local/spanlab/identify",
+  "local/spanlab/section",
+  "local/spanlab/refine",
+  "local/spanlab/exchange",
+  "local/spanlab/study",
+  "moonbitlang/core/json",
+  "local/spanlab/algebra",
+  "local/spanlab/frame",
+  "local/spanlab/dynamics",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "exports": [ "analyze" ], "format": "esm" } },
+)

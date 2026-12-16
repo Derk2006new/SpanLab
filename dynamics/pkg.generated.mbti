@@ -11,6 +11,8 @@ pub fn fit_rayleigh(Double, Double, Double, Double) -> (Double, Double) raise
 
 pub fn prepare(@frame.Model, nodal? : Array[Double]) -> System raise
 
+pub fn spectrum(SpectrumInput) -> Array[Peak] raise
+
 // Errors
 pub(all) suberror DynamicError {
   InvalidMass(String)
@@ -74,6 +76,29 @@ pub(all) struct Mode {
   residual : Double
 } derive(ToJson)
 pub fn Mode::to_json(Self) -> Json
+
+pub(all) struct Peak {
+  period : Double
+  displacement : Double
+  velocity : Double
+  absolute_acceleration : Double
+  pseudo_velocity : Double
+  pseudo_acceleration : Double
+  displacement_time : Double
+  velocity_time : Double
+  acceleration_time : Double
+} derive(ToJson)
+pub fn Peak::to_json(Self) -> Json
+
+pub(all) struct SpectrumInput {
+  dt : Double
+  acceleration : Array[Double]
+  periods : Array[Double]
+  damping : Double
+  subdivisions : Int32
+} derive(ToJson, @json.FromJson)
+pub fn SpectrumInput::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SpectrumInput::to_json(Self) -> Json
 
 pub(all) struct SweepInput {
   frequencies_hz : Array[Double]

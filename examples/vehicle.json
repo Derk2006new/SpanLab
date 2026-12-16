@@ -1,0 +1,117 @@
+{
+  "operation": "vehicle",
+  "model": {
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 6,
+        "y": 0
+      },
+      {
+        "x": 16,
+        "y": 0
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 1,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 4,
+        "value": 0
+      },
+      {
+        "dof": 7,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "path": [
+    {
+      "bar": 1,
+      "reverse": true
+    },
+    {
+      "bar": 0,
+      "reverse": true
+    }
+  ],
+  "axles": [
+    {
+      "offset": 0,
+      "weight": 10000
+    },
+    {
+      "offset": 2.25,
+      "weight": 7500
+    },
+    {
+      "offset": 5.125,
+      "weight": 6000
+    }
+  ],
+  "probes": [
+    {
+      "name": "截面弯矩",
+      "kind": "moment",
+      "index": 1,
+      "x": 1.875,
+      "right": true
+    },
+    {
+      "name": "截面剪力",
+      "kind": "shear",
+      "index": 1,
+      "x": 1.875,
+      "right": true
+    },
+    {
+      "name": "截面挠度",
+      "kind": "v",
+      "index": 1,
+      "x": 1.875,
+      "right": true
+    },
+    {
+      "name": "中支座反力",
+      "kind": "reaction",
+      "index": 4,
+      "x": 0,
+      "right": true
+    }
+  ],
+  "position": 8.125
+}

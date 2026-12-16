@@ -1,0 +1,140 @@
+{
+  "pass": true,
+  "versions": {
+    "anastruct": "1.7.1",
+    "gmsh": "4.15.2",
+    "numpy": "2.5.4"
+  },
+  "frames": 24,
+  "gmsh_views": [
+    "Displacement",
+    "Local Fx A",
+    "Local Fx B",
+    "Local Fy A",
+    "Local Fy B",
+    "Local M A",
+    "Local M B",
+    "Reaction",
+    "Reaction moment",
+    "Rotation"
+  ],
+  "convergence": {
+    "continuum_hz": [
+      17.65351011726737,
+      110.63265943427477
+    ],
+    "coarse": [
+      17.737440616878143,
+      174.76142528201174
+    ],
+    "fine": [
+      17.653512428449467,
+      110.63322453024814
+    ]
+  },
+  "comparisons": {
+    "Gmsh Displacement": {
+      "count": 27,
+      "max_abs_error": 7.734698298511589e-16,
+      "atol": 1e-10,
+      "rtol": 1e-08
+    },
+    "Gmsh Rotation": {
+      "count": 9,
+      "max_abs_error": 2.6633426367106416e-16,
+      "atol": 1e-10,
+      "rtol": 1e-08
+    },
+    "Gmsh Reaction": {
+      "count": 27,
+      "max_abs_error": 1.0915073289652355e-09,
+      "atol": 2e-06,
+      "rtol": 1e-08
+    },
+    "Gmsh Reaction moment": {
+      "count": 9,
+      "max_abs_error": 3.3387550502084196e-09,
+      "atol": 2e-06,
+      "rtol": 1e-08
+    },
+    "Gmsh member results": {
+      "count": 48,
+      "max_abs_error": 3.3387550502084196e-09,
+      "atol": 2e-06,
+      "rtol": 1e-08
+    },
+    "OpenSees tip in": {
+      "count": 2,
+      "max_abs_error": 2.220446049250313e-16,
+      "atol": 1e-12,
+      "rtol": 1e-12
+    },
+    "OpenSees axial kip": {
+      "count": 3,
+      "max_abs_error": 3.871887510342731e-05,
+      "atol": 5.01e-05,
+      "rtol": 0.0
+    },
+    "NumPy SVD scales": {
+      "count": 2,
+      "max_abs_error": 4.884981308350689e-15,
+      "atol": 1e-09,
+      "rtol": 1e-08
+    },
+    "NumPy SVD covariance": {
+      "count": 4,
+      "max_abs_error": 2.710505431213761e-19,
+      "atol": 1e-13,
+      "rtol": 1e-08
+    },
+    "NumPy forecast covariance": {
+      "count": 4,
+      "max_abs_error": 1.4210854715202004e-13,
+      "atol": 1e-13,
+      "rtol": 1e-08
+    },
+    "unobserved responses": {
+      "count": 2,
+      "max_abs_error": 2.0463630789890885e-12,
+      "atol": 1e-09,
+      "rtol": 1e-08
+    },
+    "four separate leave-one-out fits": {
+      "count": 4,
+      "max_abs_error": 4.547473508864641e-12,
+      "atol": 1e-09,
+      "rtol": 1e-08
+    },
+    "hollow rectangle": {
+      "count": 5,
+      "max_abs_error": 1.1102230246251565e-16,
+      "atol": 1e-13,
+      "rtol": 1e-08
+    },
+    "cantilever continuum Hz": {
+      "count": 2,
+      "max_abs_error": 0.0005650959733713989,
+      "atol": 1e-08,
+      "rtol": 6e-06
+    },
+    "anaStruct displacements": {
+      "count": 324,
+      "max_abs_error": 1.0456913113188193e-14,
+      "atol": 1e-11,
+      "rtol": 1e-08
+    },
+    "anaStruct reactions": {
+      "count": 108,
+      "max_abs_error": 1.7913407646119595e-08,
+      "atol": 2e-06,
+      "rtol": 1e-08
+    },
+    "static work residual": {
+      "count": 24,
+      "max_abs_error": 1.2099541839818368e-13,
+      "atol": 1e-09,
+      "rtol": 1e-08
+    }
+  },
+  "scalar_comparisons": 604
+}

@@ -1,0 +1,115 @@
+{
+  "operation": "refine",
+  "model": {
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 0
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 1,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 2,
+        "value": 0
+      },
+      {
+        "dof": 9,
+        "value": 0
+      },
+      {
+        "dof": 10,
+        "value": 0
+      },
+      {
+        "dof": 11,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "divisions": [
+    2,
+    8,
+    2
+  ],
+  "load": {
+    "nodal": [],
+    "points": [],
+    "lines": [
+      {
+        "bar": 1,
+        "x0": 0,
+        "x1": 7,
+        "qx0": 0,
+        "qx1": 0,
+        "qy0": -6000,
+        "qy1": -13000
+      }
+    ],
+    "strains": []
+  },
+  "probes": [
+    {
+      "name": "梁中",
+      "kind": "moment",
+      "index": 1,
+      "x": 3.5,
+      "right": true
+    }
+  ]
+}

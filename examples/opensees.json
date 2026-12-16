@@ -1,0 +1,100 @@
+{
+  "operation": "diagram",
+  "model": {
+    "nodes": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 3.6576,
+        "y": 0.0
+      },
+      {
+        "x": 4.2672,
+        "y": 0.0
+      },
+      {
+        "x": 1.8288,
+        "y": 2.4383999999999997
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 3,
+        "e": 20684271879.505085,
+        "area": 0.0064516,
+        "inertia": 0,
+        "density": 0,
+        "truss": true,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "e": 20684271879.505085,
+        "area": 0.0032258,
+        "inertia": 0,
+        "density": 0,
+        "truss": true,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "e": 20684271879.505085,
+        "area": 0.0032258,
+        "inertia": 0,
+        "density": 0,
+        "truss": true,
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 3,
+        "value": 0
+      },
+      {
+        "dof": 4,
+        "value": 0
+      },
+      {
+        "dof": 6,
+        "value": 0
+      },
+      {
+        "dof": 7,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "load": {
+    "nodal": [
+      {
+        "dof": 9,
+        "value": 444822.16152604995
+      },
+      {
+        "dof": 10,
+        "value": -222411.08076302498
+      }
+    ],
+    "points": [],
+    "lines": [],
+    "strains": []
+  }
+}

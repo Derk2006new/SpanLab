@@ -1,0 +1,51 @@
+{
+  "operation": "convergence",
+  "model": {
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 4,
+        "y": 0
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 1,
+        "e": 200000000000.0,
+        "area": 0.01,
+        "inertia": 0.0001,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 2,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "divisions": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "count": 2
+}

@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import shutil
 
 import numpy as np
 import scipy
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def invoke(job, reject=False):
     process = subprocess.run(
-        ["node", "tools/run.mjs"], cwd=ROOT, input=json.dumps(job, allow_nan=False),
+        [shutil.which("node") or "node", "tools/run.mjs"], cwd=ROOT, input=json.dumps(job, allow_nan=False),
         capture_output=True, encoding="utf-8", timeout=50,
     )
     if reject:

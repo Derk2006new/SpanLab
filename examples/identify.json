@@ -1,0 +1,143 @@
+{
+  "operation": "identify",
+  "model": {
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 4,
+        "y": 0
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 1,
+        "e": 200000000000.0,
+        "area": 0.01,
+        "inertia": 0.0001,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 2,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "cases": [
+    {
+      "name": "跨中作用",
+      "load": {
+        "nodal": [],
+        "points": [
+          {
+            "bar": 0,
+            "x": 2,
+            "px": 0,
+            "py": -1000
+          }
+        ],
+        "lines": [],
+        "strains": []
+      }
+    },
+    {
+      "name": "端部作用",
+      "load": {
+        "nodal": [
+          {
+            "dof": 4,
+            "value": -1000
+          }
+        ],
+        "points": [],
+        "lines": [],
+        "strains": []
+      }
+    }
+  ],
+  "probes": [
+    {
+      "name": "R",
+      "kind": "reaction",
+      "index": 1,
+      "x": 0,
+      "right": true
+    },
+    {
+      "name": "M",
+      "kind": "reaction",
+      "index": 2,
+      "x": 0,
+      "right": true
+    },
+    {
+      "name": "uy",
+      "kind": "displacement",
+      "index": 4,
+      "x": 0,
+      "right": true
+    },
+    {
+      "name": "rz",
+      "kind": "displacement",
+      "index": 5,
+      "x": 0,
+      "right": true
+    }
+  ],
+  "readings": [
+    {
+      "name": "R",
+      "value": 5010,
+      "sigma": 15
+    },
+    {
+      "name": "M",
+      "value": 13995,
+      "sigma": 40
+    },
+    {
+      "name": "uy",
+      "value": -0.003128,
+      "sigma": 1e-05
+    },
+    {
+      "name": "rz",
+      "value": -0.001101,
+      "sigma": 5e-06
+    }
+  ],
+  "targets": [
+    {
+      "name": "跨中挠度",
+      "kind": "v",
+      "index": 0,
+      "x": 2,
+      "right": true
+    },
+    {
+      "name": "距根部 3 m 弯矩",
+      "kind": "moment",
+      "index": 0,
+      "x": 3,
+      "right": true
+    }
+  ]
+}

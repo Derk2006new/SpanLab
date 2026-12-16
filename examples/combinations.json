@@ -1,0 +1,164 @@
+{
+  "operation": "envelope",
+  "model": {
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 0
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 1,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 2,
+        "value": 0
+      },
+      {
+        "dof": 9,
+        "value": 0
+      },
+      {
+        "dof": 10,
+        "value": 0
+      },
+      {
+        "dof": 11,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "cases": [
+    {
+      "name": "水平风",
+      "load": {
+        "nodal": [
+          {
+            "dof": 3,
+            "value": 18000
+          }
+        ],
+        "points": [],
+        "lines": [],
+        "strains": []
+      }
+    },
+    {
+      "name": "屋面",
+      "load": {
+        "nodal": [],
+        "points": [],
+        "lines": [
+          {
+            "bar": 1,
+            "x0": 0,
+            "x1": 7,
+            "qx0": 0,
+            "qx1": 0,
+            "qy0": -6000,
+            "qy1": -13000
+          }
+        ],
+        "strains": []
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "name": "同向",
+      "factors": [
+        {
+          "source": "水平风",
+          "scale": 1
+        },
+        {
+          "source": "屋面",
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "name": "反向",
+      "factors": [
+        {
+          "source": "水平风",
+          "scale": -1
+        },
+        {
+          "source": "屋面",
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "name": "左柱底",
+      "kind": "reaction",
+      "index": 2,
+      "x": 0,
+      "right": true
+    },
+    {
+      "name": "右柱底",
+      "kind": "reaction",
+      "index": 11,
+      "x": 0,
+      "right": true
+    }
+  ]
+}

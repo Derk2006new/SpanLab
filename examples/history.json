@@ -1,0 +1,115 @@
+{
+  "operation": "history",
+  "model": {
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 0
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 1,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "e": 200000000000.0,
+        "area": 0.025,
+        "inertia": 0.0006,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 2,
+        "value": 0
+      },
+      {
+        "dof": 9,
+        "value": 0
+      },
+      {
+        "dof": 10,
+        "value": 0
+      },
+      {
+        "dof": 11,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "input": {
+    "dt": 0.005,
+    "alpha": 0.2,
+    "beta": 0.0008,
+    "loads": [],
+    "base_x": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.15,
+      0,
+      -0.1,
+      -0.2,
+      -0.15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "base_y": [],
+    "probes": [
+      3,
+      6
+    ]
+  }
+}

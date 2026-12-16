@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import shutil
 
 import numpy as np
 import scipy
@@ -20,7 +21,7 @@ ATOL, RTOL = 2e-9, 2e-9
 
 
 def call(job, reject=False):
-    run = subprocess.run(["node", "tools/run.mjs"], cwd=ROOT, encoding="utf8",
+    run = subprocess.run([shutil.which("node") or "node", "tools/run.mjs"], cwd=ROOT, encoding="utf8",
                          input=json.dumps(job, allow_nan=False), capture_output=True, timeout=30)
     if reject:
         if not run.returncode or not run.stderr.strip():

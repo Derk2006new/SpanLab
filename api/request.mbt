@@ -112,6 +112,7 @@ fn execute(o : Map[String, Json]) -> Json raise Error {
     "refine" | "convergence" => refine_job(op, o)
     "identify" => inference_job(o)
     "vehicle" => vehicle_job(o)
+    "sweep" | "block" => block_job(op, o)
     "diagram" => diagram(o)
     "envelope" => {
       fields(o, ["model", "cases", "combinations", "probes"])

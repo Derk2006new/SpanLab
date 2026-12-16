@@ -209,6 +209,55 @@ def combinations():
                 max_abs_error=check.max_abs, governing_labels_checked=True, unknown_source_rejected=True)
 
 
+def distributed():
+    # Direct integration over the physical loaded length using the Green
+    # function, independent of SpanLab's edge differentiation and integration.
+    blocks = [dict(offset=0., extent=2.4, intensity=5.5),
+              dict(offset=3.2, extent=2., intensity=6.1)]
+    path = [dict(bar=i, reverse=True) for i in [1, 0]]
+    job = dict(operation="sweep", model=model(16., 6.), path=path,
+               probes=probes(7.875, 6.), blocks=blocks)
+    response = call(job)
+    line = analytical(16., 7.875, 6., True, [(0., 1.)])
+    nodes, weights = np.polynomial.legendre.leggauss(5)
+
+    def observations(x):
+        val = np.zeros(6)
+        for b in blocks:
+            stop = x-b["offset"]
+            for left, right in [(0., 8.125), (8.125, 10.), (10., 16.)]:
+                a, z = max(left, stop-b["extent"]), min(right, stop)
+                if a < z:
+                    for t, w in zip(nodes, weights):
+                        y = line((a+z)/2+(z-a)*t/2)
+                        val += np.array(y)*(w*(z-a)*b["intensity"]/2)
+        return val
+
+    check = Comparisons()
+    marks = sorted({x+edge for x in (0., 8.125, 10., 16.) for b in blocks
+                    for edge in (b["offset"], b["offset"]+b["extent"])})
+    check.check(response["events"], marks)
+    for i, tr in enumerate(response["tracks"]):
+        check.check(tr["closure"], 0.)
+        for piece in tr["pieces"]:
+            r = piece["slope"]
+            for t in [-1., -.45, 0., .71, 1.]:
+                d = (r["x1"]-r["x0"])/2
+                y = piece["initial"] + d*sum(r[f"c{k}"]*(t**(k+1)-(-1)**(k+1))/(k+1) for k in range(4))
+                check.check(y, observations(r["x0"]+d*(1+t))[i])
+        for name, sign in [("minimum", 1), ("maximum", -1)]:
+            p = tr[name]
+            check.check(p["value"], observations(p["position"])[i])
+            values = [sign*observations(x)[i] for x in marks]
+            for a, b in zip(marks, marks[1:]):
+                result = minimize_scalar(lambda x: sign*observations(x)[i], bounds=(a,b),
+                                         method="bounded", options={"xatol":1e-11})
+                values.append(result.fun)
+            check.check(sign*p["value"], min(values))
+    return dict(comparisons=check.n, max_abs_error=check.max_abs,
+                events=len(marks), maximum_moment=response["tracks"][1]["maximum"])
+
+
 def run():
     passages = [crossing(10.0, 4.3127, None, False, [(0.0, 3.5), (0.00037, 8.0)]),
                 crossing(8.0, 2.0, None, True, [(0.0, 1.0)]),
@@ -219,10 +268,12 @@ def run():
     if not math.isclose(passages[1]["deflection_minimum"]["position"], math.sqrt(20), abs_tol=2e-9):
         raise AssertionError("off-cut stationary point lost")
     static = combinations()
+    patches = distributed()
     return {"pass": True, "backend": "MoonBit release JS via node tools/run.mjs",
             "reference": "pin-roller Green function, force-method redundant, SciPy scalar optimization, Gauss integration",
             "scipy": scipy.__version__, "numpy": np.__version__, "atol": ATOL, "rtol": RTOL,
-            "scalar_comparisons": sum(p["comparisons"] for p in passages) + static["comparisons"],
+            "distributed": patches,
+            "scalar_comparisons": sum(p["comparisons"] for p in passages) + static["comparisons"] + patches["comparisons"],
             "passages": passages, "combinations": static}
 
 

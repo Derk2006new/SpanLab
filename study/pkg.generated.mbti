@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn block_load(@frame.Model, Array[Leg], Array[Block], Double, fx? : Double, fy? : Double) -> @frame.Load raise
+
 pub fn combine(Array[Case], Array[Factor]) -> @frame.Load raise
 
 pub fn envelope(@frame.Model, Array[Case], Array[Combination], Array[Probe]) -> Envelope raise
@@ -34,6 +36,22 @@ pub(all) struct Axle {
 } derive(ToJson, @json.FromJson)
 pub fn Axle::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Axle::to_json(Self) -> Json
+
+pub(all) struct Block {
+  offset : Double
+  extent : Double
+  intensity : Double
+} derive(ToJson, @json.FromJson)
+pub fn Block::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Block::to_json(Self) -> Json
+
+pub(all) struct BlockTrack {
+  minimum : Peak
+  maximum : Peak
+  pieces : Array[SweepPiece]
+  closure : Double
+} derive(ToJson)
+pub fn BlockTrack::to_json(Self) -> Json
 
 pub(all) struct Case {
   name : String
@@ -90,6 +108,7 @@ pub struct Influence {
 pub fn Influence::apply(Self, Array[Axle], baseline? : Array[Double]?) -> Passage raise
 pub fn Influence::length(Self) -> Double
 pub fn Influence::line(Self) -> Passage raise
+pub fn Influence::sweep(Self, Array[Block], baseline? : Array[Double]) -> Sweep raise
 
 pub(all) struct Leg {
   bar : Int32
@@ -126,6 +145,24 @@ pub(all) struct Probe {
 } derive(ToJson, @json.FromJson)
 pub fn Probe::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Probe::to_json(Self) -> Json
+
+pub(all) struct Sweep {
+  length : Double
+  finish : Double
+  events : Array[Double]
+  baseline : Array[Double]
+  probes : Array[Probe]
+  tracks : Array[BlockTrack]
+} derive(ToJson)
+pub fn Sweep::sample(Self, Double) -> Array[Double] raise
+pub fn Sweep::to_json(Self) -> Json
+
+pub(all) struct SweepPiece {
+  initial : Double
+  slope : Cubic
+} derive(ToJson)
+pub fn SweepPiece::to_json(Self) -> Json
+pub fn SweepPiece::value(Self, Double) -> Double raise
 
 pub(all) struct Track {
   minimum : Peak

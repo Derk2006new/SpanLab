@@ -6,7 +6,11 @@ pub fn dot(Array[Double], Array[Double]) -> Double raise
 
 pub fn factor(Array[Double], Int32) -> Factor raise
 
+pub fn generalized_eigen(Array[Double], Array[Double], Int32) -> Eigen raise
+
 pub fn matvec(Array[Double], Array[Double], Int32) -> Array[Double] raise
+
+pub fn symmetric_eigen(Array[Double], Int32) -> Eigen raise
 
 // Errors
 pub(all) suberror MatrixError {

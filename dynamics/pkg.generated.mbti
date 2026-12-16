@@ -1,0 +1,110 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/dynamics"
+
+import {
+  "local/spanlab/frame",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn fit_rayleigh(Double, Double, Double, Double) -> (Double, Double) raise
+
+pub fn prepare(@frame.Model, nodal? : Array[Double]) -> System raise
+
+// Errors
+pub(all) suberror DynamicError {
+  InvalidMass(String)
+  InvalidExcitation(String)
+  ParameterError(String)
+  DynamicLimit(String)
+  DynamicNumerical(String)
+}
+
+// Types and methods
+pub(all) struct Excitation {
+  dof : Int32
+  values : Array[Double]
+} derive(ToJson, @json.FromJson)
+pub fn Excitation::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Excitation::to_json(Self) -> Json
+
+pub(all) struct Harmonic {
+  frequency_hz : Double
+  real : Array[Double]
+  imag : Array[Double]
+  amplitudes : Array[Double]
+  phases : Array[Double]
+} derive(ToJson)
+pub fn Harmonic::to_json(Self) -> Json
+
+pub(all) struct History {
+  time : Array[Double]
+  traces : Array[Trace]
+  kinetic : Array[Double]
+  elastic : Array[Double]
+  work : Array[Double]
+  dissipated : Array[Double]
+  max_balance_error : Double
+} derive(ToJson)
+pub fn History::to_json(Self) -> Json
+
+pub(all) struct HistoryInput {
+  dt : Double
+  alpha : Double
+  beta : Double
+  loads : Array[Excitation]
+  base_x : Array[Double]
+  base_y : Array[Double]
+  probes : Array[Int32]
+} derive(ToJson, @json.FromJson)
+pub fn HistoryInput::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HistoryInput::to_json(Self) -> Json
+
+pub(all) struct Mode {
+  frequency_hz : Double
+  omega : Double
+  shape : Array[Double]
+  hinge_rotations : Array[Double]
+  participation_x : Double
+  participation_y : Double
+  effective_x : Double
+  effective_y : Double
+  cumulative_x : Double
+  cumulative_y : Double
+  residual : Double
+} derive(ToJson)
+pub fn Mode::to_json(Self) -> Json
+
+pub(all) struct SweepInput {
+  frequencies_hz : Array[Double]
+  alpha : Double
+  beta : Double
+  loads : Array[@frame.Nodal]
+  probes : Array[Int32]
+} derive(ToJson, @json.FromJson)
+pub fn SweepInput::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SweepInput::to_json(Self) -> Json
+
+pub struct System {
+  // private fields
+}
+pub fn System::condensed_dofs(Self) -> Array[Int32]
+pub fn System::dimension(Self) -> Int32
+pub fn System::harmonic(Self, SweepInput) -> Array[Harmonic] raise
+pub fn System::hinge_ends(Self) -> Array[Int32]
+pub fn System::history(Self, HistoryInput) -> History raise
+pub fn System::modes(Self, Int32) -> Array[Mode] raise
+pub fn System::total_mass(Self) -> (Double, Double)
+
+pub(all) struct Trace {
+  dof : Int32
+  displacement : Array[Double]
+  velocity : Array[Double]
+  acceleration : Array[Double]
+  absolute_acceleration : Array[Double]
+} derive(ToJson)
+pub fn Trace::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

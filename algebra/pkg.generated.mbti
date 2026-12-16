@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/algebra"
+
+// Values
+pub fn dot(Array[Double], Array[Double]) -> Double raise
+
+pub fn factor(Array[Double], Int32) -> Factor raise
+
+pub fn matvec(Array[Double], Array[Double], Int32) -> Array[Double] raise
+
+// Errors
+pub(all) suberror MatrixError {
+  InvalidMatrix(String)
+  NotPositive(Int32)
+  PrecisionLoss(String)
+}
+
+// Types and methods
+pub(all) struct Eigen {
+  values : Array[Double]
+  vectors : Array[Double]
+}
+
+pub struct Factor {
+  min_pivot : Double
+  // private fields
+}
+pub fn Factor::solve(Self, Array[Double]) -> Array[Double] raise
+
+// Type aliases
+
+// Traits

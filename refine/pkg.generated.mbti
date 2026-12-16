@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/refine"
+
+import {
+  "local/spanlab/frame",
+  "local/spanlab/study",
+}
+
+// Values
+pub fn convergence(@frame.Model, Array[Int32], Int32, nodal? : Array[Double]) -> Array[MeshLevel] raise
+
+pub fn split(@frame.Model, Array[Int32]) -> Refinement raise
+
+pub fn translation_mac(Array[Double], Array[Double], Int32) -> Double? raise
+
+pub fn uniform(@frame.Model, Int32) -> Refinement raise
+
+// Errors
+pub(all) suberror RefinementError {
+  InvalidSplit(String)
+  PrecisionLimit(String)
+  ModeTracking(String)
+}
+
+// Types and methods
+pub(all) struct Invariance {
+  coarse : Array[Double]
+  refined : Array[Double]
+  difference : Array[Double]
+  energy_before : Double
+  energy_after : Double
+  reaction_change : Double
+} derive(ToJson)
+pub fn Invariance::to_json(Self) -> Json
+
+pub(all) struct MeshLevel {
+  divisions : Int32
+  nodes : Int32
+  elements : Int32
+  dofs : Int32
+  frequencies : Array[Double]
+  residuals : Array[Double]
+  changes : Array[Double?]
+  shape_agreement : Array[Double?]
+} derive(ToJson)
+pub fn MeshLevel::to_json(Self) -> Json
+
+pub struct Refinement {
+  model : @frame.Model
+  children : Array[Array[Segment]]
+  // private fields
+}
+pub fn Refinement::compare(Self, @frame.Load, Array[@study.Probe]) -> Invariance raise
+pub fn Refinement::load(Self, @frame.Load) -> @frame.Load raise
+pub fn Refinement::locate(Self, Int32, Double, right? : Bool) -> (Int32, Double) raise
+pub fn Refinement::masses(Self, Array[Double]) -> Array[Double] raise
+pub fn Refinement::probe(Self, @study.Probe) -> @study.Probe raise
+pub fn Refinement::route(Self, Array[@study.Leg]) -> Array[@study.Leg] raise
+
+pub(all) struct Segment {
+  child : Int32
+  parent : Int32
+  left : Double
+  right : Double
+  length : Double
+} derive(ToJson)
+pub fn Segment::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

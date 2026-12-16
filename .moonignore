@@ -1,0 +1,7 @@
+_build/
+_work/
+.venv/
+__pycache__/
+.mooncakes/
+moon.work
+web/SpanLab.html

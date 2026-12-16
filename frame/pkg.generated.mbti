@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn critical_sections(Model, Load, Solution, Int32) -> Array[Station] raise
+
 pub fn empty_load() -> Load
 
 pub fn length(Model, Int32) -> Double raise
@@ -13,6 +15,10 @@ pub fn length(Model, Int32) -> Double raise
 pub fn local_stiffness(Model, Int32, condensed? : Bool) -> Array[Double] raise
 
 pub fn prepare(Model) -> System raise
+
+pub fn section(Model, Load, Solution, Int32, Double, right? : Bool) -> Section raise
+
+pub fn sections(Model, Load, Solution, Int32, Array[Double], right? : Bool) -> Array[Section] raise
 
 pub fn solve(Model, Load) -> Solution raise
 
@@ -121,6 +127,13 @@ pub(all) struct Spring {
 } derive(ToJson, @json.FromJson)
 pub fn Spring::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Spring::to_json(Self) -> Json
+
+pub(all) struct Station {
+  x : Double
+  right : Bool
+  value : Section
+} derive(ToJson)
+pub fn Station::to_json(Self) -> Json
 
 pub(all) struct Strain {
   bar : Int32

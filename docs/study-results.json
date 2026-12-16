@@ -1,0 +1,160 @@
+{
+  "pass": true,
+  "backend": "MoonBit release JS via node tools/run.mjs",
+  "reference": "pin-roller Green function, force-method redundant, SciPy scalar optimization, Gauss integration",
+  "scipy": "1.18.1",
+  "numpy": "2.5.4",
+  "atol": 2e-09,
+  "rtol": 2e-09,
+  "scalar_comparisons": 1468,
+  "passages": [
+    {
+      "length": 10.0,
+      "cut": 4.3127,
+      "intermediate_support": null,
+      "reverse": false,
+      "offset_weight": [
+        [
+          0.0,
+          3.5
+        ],
+        [
+          0.00037,
+          8.0
+        ]
+      ],
+      "events": 6,
+      "comparisons": 261,
+      "max_abs_error": 4.085620730620576e-14,
+      "moment_maximum": {
+        "position": 4.313070000000001,
+        "value": 28.206203021850005,
+        "side": "at"
+      },
+      "moment_maximum_sampled_every_0_25": 27.794995309199997,
+      "deflection_minimum": {
+        "position": 4.7912709696465265,
+        "value": -0.007788687078192101,
+        "side": "at"
+      },
+      "shear_maximum": {
+        "position": 4.313070000000001,
+        "value": 6.540265500000002,
+        "side": "after"
+      }
+    },
+    {
+      "length": 8.0,
+      "cut": 2.0,
+      "intermediate_support": null,
+      "reverse": true,
+      "offset_weight": [
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "events": 3,
+      "comparisons": 123,
+      "max_abs_error": 4.440892098500626e-16,
+      "moment_maximum": {
+        "position": 6,
+        "value": 1.5,
+        "side": "at"
+      },
+      "moment_maximum_sampled_every_0_25": 1.5,
+      "deflection_minimum": {
+        "position": 4.47213595499958,
+        "value": -0.0002484519974999766,
+        "side": "at"
+      },
+      "shear_maximum": {
+        "position": 6,
+        "value": 0.75,
+        "side": "before"
+      }
+    },
+    {
+      "length": 16.0,
+      "cut": 7.875,
+      "intermediate_support": 6.0,
+      "reverse": true,
+      "offset_weight": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          2.25,
+          7.5
+        ],
+        [
+          5.125,
+          6.0
+        ]
+      ],
+      "events": 12,
+      "comparisons": 642,
+      "max_abs_error": 1.6964207816272392e-13,
+      "moment_maximum": {
+        "position": 8.125,
+        "value": 8.374948310852048,
+        "side": "at"
+      },
+      "moment_maximum_sampled_every_0_25": 7.8735160827636825,
+      "deflection_minimum": {
+        "position": 7.217708512677743,
+        "value": -0.0037504893135970946,
+        "side": "at"
+      },
+      "shear_maximum": {
+        "position": 8.125,
+        "value": 16.607698669433596,
+        "side": "before"
+      }
+    },
+    {
+      "length": 16.0,
+      "cut": 3.625,
+      "intermediate_support": 6.0,
+      "reverse": false,
+      "offset_weight": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          18.0,
+          7.5
+        ]
+      ],
+      "events": 8,
+      "comparisons": 422,
+      "max_abs_error": 7.460698725481052e-14,
+      "moment_maximum": {
+        "position": 3.625,
+        "value": 11.741436852349175,
+        "side": "at"
+      },
+      "moment_maximum_sampled_every_0_25": 11.23847113715278,
+      "deflection_minimum": {
+        "position": 3.1148415196748287,
+        "value": -0.0010876235220778773,
+        "side": "at"
+      },
+      "shear_maximum": {
+        "position": 3.625,
+        "value": 3.239017062717009,
+        "side": "after"
+      }
+    }
+  ],
+  "combinations": {
+    "rows": 4,
+    "support_translation": 0.125,
+    "comparisons": 20,
+    "max_abs_error": 1.2434497875801753e-14,
+    "governing_labels_checked": true,
+    "unknown_source_rejected": true
+  }
+}

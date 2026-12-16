@@ -1,0 +1,141 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/study"
+
+import {
+  "local/spanlab/frame",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn combine(Array[Case], Array[Factor]) -> @frame.Load raise
+
+pub fn envelope(@frame.Model, Array[Case], Array[Combination], Array[Probe]) -> Envelope raise
+
+pub fn evaluate(@frame.Model, @frame.Load, Array[Probe]) -> Array[Double] raise
+
+pub fn influence(@frame.Model, Array[Leg], Array[Probe], fx? : Double, fy? : Double) -> Influence raise
+
+pub fn moving(@frame.Model, @frame.Load, Array[Leg], Array[Axle], Array[Probe], fx? : Double, fy? : Double) -> Passage raise
+
+pub fn vehicle_load(@frame.Model, Array[Leg], Array[Axle], Double, fx? : Double, fy? : Double, cuts? : Array[Probe]) -> @frame.Load raise
+
+// Errors
+pub(all) suberror StudyError {
+  InvalidStudy(String)
+  InvalidRoute(String)
+  NumericalStudy(String)
+  StudyLimit(String)
+}
+
+// Types and methods
+pub(all) struct Axle {
+  offset : Double
+  weight : Double
+} derive(ToJson, @json.FromJson)
+pub fn Axle::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Axle::to_json(Self) -> Json
+
+pub(all) struct Case {
+  name : String
+  load : @frame.Load
+} derive(ToJson, @json.FromJson)
+pub fn Case::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Case::to_json(Self) -> Json
+
+pub(all) struct Combination {
+  name : String
+  factors : Array[Factor]
+} derive(ToJson, @json.FromJson)
+pub fn Combination::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Combination::to_json(Self) -> Json
+
+pub(all) struct Control {
+  name : String
+  index : Int32
+  value : Double
+} derive(ToJson)
+pub fn Control::to_json(Self) -> Json
+
+pub(all) struct Cubic {
+  x0 : Double
+  x1 : Double
+  c0 : Double
+  c1 : Double
+  c2 : Double
+  c3 : Double
+} derive(ToJson)
+pub fn Cubic::to_json(Self) -> Json
+pub fn Cubic::value(Self, Double) -> Double raise
+
+pub(all) struct Envelope {
+  names : Array[String]
+  probes : Array[Probe]
+  values : Array[Array[Double]]
+  minima : Array[Control]
+  maxima : Array[Control]
+} derive(ToJson)
+pub fn Envelope::governing(Self, Int32, maximum? : Bool) -> Array[Double] raise
+pub fn Envelope::to_json(Self) -> Json
+
+pub(all) struct Factor {
+  source : String
+  scale : Double
+} derive(ToJson, @json.FromJson)
+pub fn Factor::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Factor::to_json(Self) -> Json
+
+pub struct Influence {
+  // private fields
+}
+pub fn Influence::apply(Self, Array[Axle], baseline? : Array[Double]?) -> Passage raise
+pub fn Influence::length(Self) -> Double
+pub fn Influence::line(Self) -> Passage raise
+
+pub(all) struct Leg {
+  bar : Int32
+  reverse : Bool
+} derive(ToJson, @json.FromJson)
+pub fn Leg::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Leg::to_json(Self) -> Json
+
+pub(all) struct Passage {
+  length : Double
+  finish : Double
+  probes : Array[Probe]
+  baseline : Array[Double]
+  events : Array[Double]
+  tracks : Array[Track]
+} derive(ToJson)
+pub fn Passage::integrate(Self, Double, Double) -> Array[Double] raise
+pub fn Passage::sample(Self, Double, side? : String) -> Array[Double] raise
+pub fn Passage::to_json(Self) -> Json
+
+pub(all) struct Peak {
+  position : Double
+  value : Double
+  side : String
+} derive(ToJson)
+pub fn Peak::to_json(Self) -> Json
+
+pub(all) struct Probe {
+  name : String
+  kind : String
+  index : Int32
+  x : Double
+  right : Bool
+} derive(ToJson, @json.FromJson)
+pub fn Probe::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Probe::to_json(Self) -> Json
+
+pub(all) struct Track {
+  minimum : Peak
+  maximum : Peak
+  pieces : Array[Cubic]
+  values : Array[Double]
+  integral : Double
+} derive(ToJson)
+pub fn Track::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

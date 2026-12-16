@@ -24,6 +24,8 @@ pub fn solve(Model, Load) -> Solution raise
 
 pub fn transformation(Model, Int32) -> Array[Double] raise
 
+pub fn work_balance(Model, Load, Solution) -> WorkBalance raise
+
 // Errors
 pub(all) suberror FrameError {
   InvalidModel(String)
@@ -157,6 +159,21 @@ pub struct System {
 pub fn System::equivalent_load(Self, Load) -> Array[Double] raise
 pub fn System::min_pivot(Self) -> Double
 pub fn System::solve(Self, Load) -> Solution raise
+
+pub(all) struct WorkBalance {
+  axial_energy : Array[Double]
+  bending_energy : Array[Double]
+  spring_energy : Double
+  strain_energy : Double
+  nodal_work : Double
+  point_work : Double
+  line_work : Double
+  support_work : Double
+  initial_strain_work : Double
+  defect : Double
+  relative_defect : Double
+} derive(ToJson)
+pub fn WorkBalance::to_json(Self) -> Json
 
 // Type aliases
 

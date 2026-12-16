@@ -1,0 +1,96 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/section"
+
+import {
+  "local/spanlab/frame",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn box_section(Double, Double, Double, Double) -> Shape raise
+
+pub fn circular(Double, bore? : Double) -> Properties raise
+
+pub fn i_section(Double, Double, Double, Double, Double, Double) -> Shape raise
+
+pub fn rectangle(Double, Double) -> Shape raise
+
+// Errors
+pub(all) suberror SectionError {
+  InvalidContour(String)
+  UnsupportedAxis(String)
+  InvalidDimensions(String)
+  InvalidStress(String)
+}
+
+// Types and methods
+pub(all) struct Extreme {
+  x : Double
+  right : Bool
+  stress : Double
+  axial : Double
+  moment : Double
+} derive(ToJson)
+pub fn Extreme::to_json(Self) -> Json
+
+pub(all) struct FiberRange {
+  minimum : Extreme
+  maximum : Extreme
+} derive(ToJson)
+pub fn FiberRange::to_json(Self) -> Json
+
+pub(all) struct FiberStress {
+  top : Double
+  bottom : Double
+} derive(ToJson)
+pub fn FiberStress::to_json(Self) -> Json
+
+pub(all) struct Properties {
+  area : Double
+  cx : Double
+  cy : Double
+  ixx : Double
+  iyy : Double
+  ixy : Double
+  principal_max : Double
+  principal_min : Double
+  major_angle : Double
+  y_min : Double
+  y_max : Double
+  z_top : Double
+  z_bottom : Double
+  radius_x : Double
+  radius_y : Double
+  perimeter : Double
+} derive(ToJson)
+pub fn Properties::apply_to(Self, @frame.Member) -> @frame.Member raise
+pub fn Properties::stress(Self, Double, Double) -> FiberStress raise
+pub fn Properties::stress_range(Self, @frame.Model, @frame.Load, @frame.Solution, Int32) -> StressRange raise
+pub fn Properties::to_json(Self) -> Json
+
+pub(all) struct Shape {
+  outer : Array[Vertex]
+  holes : Array[Array[Vertex]]
+} derive(ToJson, @json.FromJson)
+pub fn Shape::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Shape::properties(Self) -> Properties raise
+pub fn Shape::rotate(Self, Double, about? : Vertex) -> Self raise
+pub fn Shape::to_json(Self) -> Json
+
+pub(all) struct StressRange {
+  top : FiberRange
+  bottom : FiberRange
+  checked : Int32
+} derive(ToJson)
+pub fn StressRange::to_json(Self) -> Json
+
+pub(all) struct Vertex {
+  x : Double
+  y : Double
+} derive(ToJson, @json.FromJson)
+pub fn Vertex::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Vertex::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

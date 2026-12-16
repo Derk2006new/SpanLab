@@ -1,0 +1,150 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/frame"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn empty_load() -> Load
+
+pub fn length(Model, Int32) -> Double raise
+
+pub fn local_stiffness(Model, Int32, condensed? : Bool) -> Array[Double] raise
+
+pub fn prepare(Model) -> System raise
+
+pub fn solve(Model, Load) -> Solution raise
+
+pub fn transformation(Model, Int32) -> Array[Double] raise
+
+// Errors
+pub(all) suberror FrameError {
+  InvalidModel(String)
+  InvalidLoad(String)
+  InvalidStation(String)
+  Mechanism(String)
+  Numerical(String)
+}
+
+// Types and methods
+pub(all) struct Line {
+  bar : Int32
+  x0 : Double
+  x1 : Double
+  qx0 : Double
+  qx1 : Double
+  qy0 : Double
+  qy1 : Double
+} derive(ToJson, @json.FromJson)
+pub fn Line::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Line::to_json(Self) -> Json
+
+pub(all) struct Load {
+  nodal : Array[Nodal]
+  points : Array[Point]
+  lines : Array[Line]
+  strains : Array[Strain]
+} derive(ToJson, @json.FromJson)
+pub fn Load::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Load::to_json(Self) -> Json
+
+pub(all) struct Member {
+  a : Int32
+  b : Int32
+  e : Double
+  area : Double
+  inertia : Double
+  density : Double
+  truss : Bool
+  release_a : Bool
+  release_b : Bool
+} derive(ToJson, @json.FromJson)
+pub fn Member::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Member::to_json(Self) -> Json
+
+pub(all) struct Model {
+  nodes : Array[Node]
+  members : Array[Member]
+  supports : Array[Support]
+  springs : Array[Spring]
+} derive(ToJson, @json.FromJson)
+pub fn Model::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Model::to_json(Self) -> Json
+
+pub(all) struct Nodal {
+  dof : Int32
+  value : Double
+} derive(ToJson, @json.FromJson)
+pub fn Nodal::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Nodal::to_json(Self) -> Json
+
+pub(all) struct Node {
+  x : Double
+  y : Double
+} derive(ToJson, @json.FromJson)
+pub fn Node::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Node::to_json(Self) -> Json
+
+pub(all) struct Point {
+  bar : Int32
+  x : Double
+  px : Double
+  py : Double
+} derive(ToJson, @json.FromJson)
+pub fn Point::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Point::to_json(Self) -> Json
+
+pub(all) struct Section {
+  axial : Double
+  shear : Double
+  moment : Double
+  u : Double
+  v : Double
+  rotation : Double
+} derive(ToJson)
+pub fn Section::to_json(Self) -> Json
+
+pub(all) struct Solution {
+  displacements : Array[Double]
+  reactions : Array[Double]
+  ends : Array[Array[Double]]
+  local_displacements : Array[Array[Double]]
+  residual : Double
+  balance : Array[Double]
+} derive(ToJson)
+pub fn Solution::to_json(Self) -> Json
+
+pub(all) struct Spring {
+  dof : Int32
+  k : Double
+} derive(ToJson, @json.FromJson)
+pub fn Spring::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Spring::to_json(Self) -> Json
+
+pub(all) struct Strain {
+  bar : Int32
+  value : Double
+} derive(ToJson, @json.FromJson)
+pub fn Strain::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Strain::to_json(Self) -> Json
+
+pub(all) struct Support {
+  dof : Int32
+  value : Double
+} derive(ToJson, @json.FromJson)
+pub fn Support::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Support::to_json(Self) -> Json
+
+pub struct System {
+  stiffness : Array[Double]
+  free : Array[Int32]
+  // private fields
+}
+pub fn System::equivalent_load(Self, Load) -> Array[Double] raise
+pub fn System::min_pivot(Self) -> Double
+pub fn System::solve(Self, Load) -> Solution raise
+
+// Type aliases
+
+// Traits

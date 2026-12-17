@@ -1,0 +1,90 @@
+{
+  "pass": true,
+  "reference": "simply supported beam, continuum sine basis, analytic Duhamel integral",
+  "relative_to_channel_peak_limits": {
+    "quasi_static": 2e-08,
+    "displacement": 0.0002,
+    "velocity": 0.0002
+  },
+  "scalar_comparisons": 14286,
+  "cases": [
+    {
+      "name": "constant speed",
+      "elements": 32,
+      "modes": 4,
+      "speed": 40.0,
+      "samples": 763,
+      "probes": [
+        {
+          "x": 5.0,
+          "max_abs_error_divided_by_reference_peak": {
+            "displacement": 5.999052815492988e-07,
+            "velocity": 3.0319963225471112e-06,
+            "quasi_static": 1.675116185233364e-12
+          }
+        },
+        {
+          "x": 10.0,
+          "max_abs_error_divided_by_reference_peak": {
+            "displacement": 4.736034660943121e-07,
+            "velocity": 2.5389629837673266e-06,
+            "quasi_static": 1.4759027333610675e-12
+          }
+        }
+      ],
+      "comparisons": 4578
+    },
+    {
+      "name": "undamped first-mode resonance",
+      "elements": 32,
+      "modes": 1,
+      "speed": 79.28664597517808,
+      "samples": 507,
+      "probes": [
+        {
+          "x": 5.0,
+          "max_abs_error_divided_by_reference_peak": {
+            "displacement": 2.2221519245835877e-07,
+            "velocity": 2.980344107165911e-07,
+            "quasi_static": 1.6745203765244067e-12
+          }
+        },
+        {
+          "x": 10.0,
+          "max_abs_error_divided_by_reference_peak": {
+            "displacement": 2.2222063985404426e-07,
+            "velocity": 2.98034016086941e-07,
+            "quasi_static": 1.4759027333610679e-12
+          }
+        }
+      ],
+      "comparisons": 3042
+    },
+    {
+      "name": "reverse three-axle passage",
+      "elements": 32,
+      "modes": 4,
+      "speed": 32.0,
+      "samples": 1111,
+      "probes": [
+        {
+          "x": 5.0,
+          "max_abs_error_divided_by_reference_peak": {
+            "displacement": 1.9935959935772198e-07,
+            "velocity": 1.3577342480543178e-06,
+            "quasi_static": 1.7149728495662316e-12
+          }
+        },
+        {
+          "x": 10.0,
+          "max_abs_error_divided_by_reference_peak": {
+            "displacement": 1.6368928585834336e-07,
+            "velocity": 1.1355140022252101e-06,
+            "quasi_static": 1.5388002171256602e-12
+          }
+        }
+      ],
+      "comparisons": 6666
+    }
+  ]
+}

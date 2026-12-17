@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id)
 const presets={
   bridge:['三轴车过桥','两跨连续梁 · 三轴车','车辆由右向左驶过 10 m 和 6 m 两跨。蓝色 S 线为左端起 7.875 m 的观测截面。拖动行程或点击曲线，查看对应的静力解。'],
   sweep:['分布荷载过桥','两跨连续梁 · 分布荷载','两段均布荷载依次驶入桥面，接触长度分别为 2.4 m 和 2 m。程序对每段影响线积分，搜索前后缘经过节点和截面时的响应。'],
+  crossing:['速度与振动','简支梁 · 不同速度下的跨中挠度','拖动速度系数，观察 10 kN 集中力匀速通过 20 m 简支梁的响应。保留前四阶模态，阻尼比 2%。峰值按采样点统计，未计车桥耦合。'],
   portal:['门式刚架','门式刚架 · 侧风与屋面荷载','两端固结，左上节点承受水平风力，屋面竖向荷载沿梁长线性增加。切换弯矩图，观察梁柱节点的受力。'],
   opensees:['三杆桁架','OpenSees · 三杆桁架','复算 OpenSees 文档中的三杆算例，已从 kip、in 换算为 SI。原文节点 4 对应本图节点 3，基准水平位移约 13.464 mm。'],
   identify:['荷载反演','悬臂梁 · 由观测反推荷载','用根部反力、反力矩和端部位移、转角四个合成读数，估计跨中与端部的未知集中力。滑块统一缩放读数标准差，可观察估计不确定度的变化。'],
@@ -11,6 +12,7 @@ const presets={
   mesh:['Gmsh 网格','Gmsh · 悬臂梁网格','由 Gmsh 生成的 MSH 2.2 网格。按物理组指定材料、固定端与端部集中力。导出的结果网格可在 Gmsh 中查看 10 个视图。']
 }
 const names={...Object.fromEntries(Object.entries(presets).map(([k,v])=>[k,v[0]])),modes:'固有模态',convergence:'频率收敛',refine:'网格细分',spectrum:'反应谱',history:'时程',harmonic:'谐响应',combinations:'工况组合',box:'截面几何',cantilever:'静力',vehicle:'轮轴定位',block:'分布定位'}
+Object.assign(names,{speeds:'速度扫描',peak_check:'时程峰值复查',crossing_convergence:'动态过桥收敛'})
 const labels={at:'此刻',before:'到达前极限',after:'经过后极限'}
 const empty={nodal:[],points:[],lines:[],strains:[]}
 let analyze, key, job, result, position=0, sensor=0, field='shape', timer, selectedPeak, shown
@@ -74,7 +76,18 @@ function replay(){
   const visual=['static','diagram','mesh','stress','identify','refine','vehicle','block'].includes(job.operation)||rolling
   $('travel').hidden=!rolling
   for(const k of ['picture','metrics','table','svg']) $(k).hidden=!visual
-  $('raw').open=!visual
+  const dynamic=job.operation==='crossing'
+  $('picture').querySelector('h2').textContent=dynamic?'位移时程':'结构与响应'
+  $('field').hidden=dynamic
+  $('raw').open=!(visual||dynamic||job.operation==='speeds')
+  if(dynamic||job.operation==='speeds'){
+    $('metrics').hidden=$('table').hidden=false
+    if(dynamic){
+      $('picture').hidden=$('svg').hidden=false
+      vibration(result)
+    }else survey(result)
+    return
+  }
   if(!visual)return
   const diagram=solve({operation:'diagram',model,load,intervals:Math.min(48,Math.floor(65536/model.members.length)-1)})
   renderFrame(diagram,model,load,field,probes?.[sensor])
@@ -131,7 +144,7 @@ function start(name,input,answer){
   const model=job.model||result.model
   $('meta').textContent=model?model.nodes.length+' 节点  ·  '+model.members.length+' 杆件':''
   $('control').hidden=!preset
-  $('scaleTitle').textContent=name==='identify'?'噪声系数':'荷载系数'
+  $('scaleTitle').textContent=name==='identify'?'噪声系数':name==='crossing'?'速度系数':'荷载系数'
   $('factor').textContent=fmt(+$('scale').value/100)+' ×'
   $('payload').textContent=''
   shown=JSON.stringify(result,null,2)
@@ -148,7 +161,8 @@ function preset(name,reset=true){
   try{
     if(reset){$('scale').value=100;field=name==='opensees'?'axial':name==='portal'?'moment':'shape'}
     const data=structuredClone(examples[name]),k=Number($('scale').value)/100
-    for(const a of data.axles||[])a.weight*=k
+    if(name==='crossing')data.input.speed*=k
+    else for(const a of data.axles||[])a.weight*=k
     for(const b of data.blocks||[])b.intensity*=k
     for(const n of data.load?.nodal||[])n.value*=k
     for(const p of data.point_forces||[]){p.fx*=k;p.fy*=k}

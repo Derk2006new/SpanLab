@@ -17,7 +17,8 @@ def build():
     cases = {p.stem:json.loads(text(p)) for p in sorted((ROOT / "examples").glob("*.json"))}
     licenses = [ROOT / "LICENSE", *sorted((ROOT / "licenses").glob("MoonBit-*"))]
     markup = text(WEB/"template.html").replace("/*STYLE*/", text(WEB/"lab.css"))
-    markup = markup.replace("/*APP*/", text(WEB/"drawing.js")+"\n"+text(WEB/"lab.js"))
+    app="\n".join(text(WEB/name) for name in ("drawing.js","crossing.js","lab.js"))
+    markup = markup.replace("/*APP*/", app)
     markup = markup.replace("__LIBRARY__", base64.b64encode(library).decode("ascii"))
     markup = markup.replace("__EXAMPLES__", json.dumps(cases,ensure_ascii=False).replace("<",r"\u003c"))
     markup = markup.replace("__LICENSES__", escape("\n\n".join(text(p) for p in licenses)))

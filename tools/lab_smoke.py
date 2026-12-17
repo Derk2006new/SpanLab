@@ -34,6 +34,12 @@ def check(page, path, out):
     page.locator("#scale").evaluate("(e)=>{e.value=150;e.dispatchEvent(new Event('input'))}")
     require("12.562" in page.inner_text("#metrics"),"scale did not affect statics")
     page.click("#reset")
+    page.click("#case-crossing")
+    require("1.663" in page.inner_text("#metrics"),"wrong dynamic amplification")
+    page.locator("#scale").evaluate("(e)=>{e.value=50;e.dispatchEvent(new Event('input'))}")
+    require("1.2411" in page.inner_text("#metrics"),"speed did not affect response")
+    page.screenshot(path=out/"vibration.png")
+    page.click("#case-bridge")
     for field in ("moment","shear","axial","shape"):
         page.click('[data-field="'+field+'"]')
     for name in ("sweep","portal","opensees","identify","stress","mesh"):

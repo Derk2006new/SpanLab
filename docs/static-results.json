@@ -5,7 +5,7 @@
     "gmsh": "4.15.2",
     "numpy": "2.5.4"
   },
-  "frames": 24,
+  "frames": 36,
   "gmsh_views": [
     "Displacement",
     "Local Fx A",
@@ -130,11 +130,23 @@
       "rtol": 1e-08
     },
     "static work residual": {
-      "count": 24,
+      "count": 36,
       "max_abs_error": 1.2099541839818368e-13,
       "atol": 1e-09,
       "rtol": 1e-08
+    },
+    "oblique roof displacement / component peak": {
+      "count": 180,
+      "max_abs_error": 2.9817285751576605e-07,
+      "atol": 2e-06,
+      "rtol": 0.0
+    },
+    "oblique roof reactions": {
+      "count": 72,
+      "max_abs_error": 0.00014418026694329455,
+      "atol": 0.002,
+      "rtol": 2e-06
     }
   },
-  "scalar_comparisons": 604
+  "scalar_comparisons": 868
 }

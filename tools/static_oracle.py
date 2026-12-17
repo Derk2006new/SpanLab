@@ -41,9 +41,12 @@ def anastruct_reference():
     rng = np.random.default_rng(40116)
     # Use exactly representable lengths (including 3-4-5 triangles)
     # to isolate the solver from the reference's float32 geometry.
-    for i in range(24):
+    for i in range(36):
         points = [[0, 0], [0, 4], [3, 6.25], [6, 4], [6, 0]] if i % 2 else [
             [0, 0], [2, 1.5], [4, 1.5], [6, 3]]
+        rounded = i >= 24
+        if rounded:
+            points = [[0, 0], [0, 4], [3, 5], [7, 4], [7, 0]]
         system = SystemElements()
         model = dict(nodes=[dict(x=x, y=y) for x, y in points], members=[], supports=[], springs=[])
         load = dict(points=[], lines=[], strains=[], nodal=[])
@@ -52,11 +55,11 @@ def anastruct_reference():
                      area=rng.uniform(.004, .015), inertia=rng.uniform(.00004, .0002))
             model["members"].append(m)
             system.add_element([points[j], xy], EA=m["e"]*m["area"], EI=m["e"]*m["inertia"])
-        fixed = [0, len(points)-1] if i % 2 else [0]
+        fixed = [0, len(points)-1] if i % 2 or rounded else [0]
         for n in fixed:
             system.add_support_fixed(n+1)
             model["supports"] += [dict(dof=3*n+k, value=0) for k in range(3)]
-        for n in range(1, len(points) - (i % 2)):
+        for n in range(1, len(points) - (len(fixed)-1)):
             fx, fy = rng.uniform(-10000, 10000, 2)
             system.point_load(n+1, Fx=fx, Fy=fy)
             load["nodal"] += [dict(dof=3*n, value=fx), dict(dof=3*n+1, value=fy)]
@@ -65,11 +68,21 @@ def anastruct_reference():
         solution = actual["solution"]
         # anaStruct reports clockwise phi and the actions on the supports.
         reference = [[r["ux"], r["uy"], -r["phi_z"]] for r in system.get_node_displacements()]
-        check("anaStruct displacements", solution["displacements"], np.ravel(reference), 1e-11)
+        # For irrational member lengths normalize each component by its peak.
+        if rounded:
+            displacement = np.asarray(solution["displacements"]).reshape(-1,3)
+            scale = np.max(np.abs(reference),axis=0)
+            check("oblique roof displacement / component peak",displacement/scale,
+                  np.asarray(reference)/scale,2e-6,0.)
+        else:
+            check("anaStruct displacements", solution["displacements"], np.ravel(reference), 1e-11)
         reactions = system.get_node_results_system()
         for n in fixed:
             ref = [-reactions[n][key] for key in ("Fx", "Fy", "Tz")]
-            check("anaStruct reactions", solution["reactions"][3*n:3*n+3], ref, 2e-6)
+            if rounded:
+                check("oblique roof reactions", solution["reactions"][3*n:3*n+3], ref, .002, 2e-6)
+            else:
+                check("anaStruct reactions", solution["reactions"][3*n:3*n+3], ref, 2e-6)
         check("static work residual", actual["energy"]["relative_defect"], 0., 1e-9)
 
 
@@ -188,7 +201,7 @@ def run(write_example):
     freqs = sections_and_modes()
     anastruct_reference()
     return {"pass":True, "versions":{n:version(n) for n in ("anastruct","gmsh","numpy")},
-            "frames":24, "gmsh_views":views, "convergence":freqs, "comparisons":COUNTS,
+            "frames":36, "gmsh_views":views, "convergence":freqs, "comparisons":COUNTS,
             "scalar_comparisons":sum(c["count"] for c in COUNTS.values())}
 
 

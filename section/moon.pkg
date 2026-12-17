@@ -1,5 +1,5 @@
 import {
   "moonbitlang/core/math",
   "moonbitlang/core/json",
-  "local/spanlab/frame",
+  "Derk2006new/spanlab/frame",
 }

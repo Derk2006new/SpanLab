@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "local/spanlab/refine"
+package "Derk2006new/spanlab/refine"
 
 import {
-  "local/spanlab/frame",
-  "local/spanlab/study",
+  "Derk2006new/spanlab/frame",
+  "Derk2006new/spanlab/study",
 }
 
 // Values

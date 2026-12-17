@@ -4,7 +4,7 @@
 
 ## 一根两端铰接的梁
 
-在调用者的 `moon.pkg` 导入 `"local/spanlab/frame" @frame`。下面的片段可放在允许抛错的函数中。取米、千牛为基准单位，弹性模量以 kN/m² 计，截面惯性矩以 m⁴ 计。模型包含一根跨度 4 m、抗弯刚度 4,000 kN·m² 的梁，承受 9 kN/m 向下的均布荷载。
+在调用者的 `moon.pkg` 导入 `"Derk2006new/spanlab/frame" @frame`。下面的片段可放在允许抛错的函数中。取米、千牛为基准单位，弹性模量以 kN/m² 计，截面惯性矩以 m⁴ 计。模型包含一根跨度 4 m、抗弯刚度 4,000 kN·m² 的梁，承受 9 kN/m 向下的均布荷载。
 
 ```moonbit
 let beam : @frame.Model = {

@@ -1,8 +1,8 @@
 import {
-  "local/spanlab/refine",
-  "local/spanlab/frame",
-  "local/spanlab/study",
-  "local/spanlab/dynamics",
+  "Derk2006new/spanlab/refine",
+  "Derk2006new/spanlab/frame",
+  "Derk2006new/spanlab/study",
+  "Derk2006new/spanlab/dynamics",
   "moonbitlang/core/math",
   "moonbitlang/core/json",
 }

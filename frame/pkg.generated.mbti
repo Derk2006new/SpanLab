@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "local/spanlab/frame"
+package "Derk2006new/spanlab/frame"
 
 import {
   "moonbitlang/core/json",

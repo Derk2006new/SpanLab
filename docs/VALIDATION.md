@@ -33,7 +33,7 @@
 
 [本机测量](benchmark.json)可用 `node tools/bench.mjs` 重跑。每个任务预热 10 次，在同一进程重复 60 次。计时包含输入 JSON 解析、求解、序列化及输出 JSON 解析，不含进程启动、文件读取、绘图。三轴车静力全程中位耗时约 0.69 ms，单速动态过桥约 3.33 ms，15 组速度约 15.34 ms。仅代表本机小型算例，跨平台数值和延迟可能不同。
 
-离线页约 1.88 MB，运行时不需安装求解器。实际消费测试使用本地 MoonBit 工作区，尚未从 Mooncakes 下载。模块清单留空仓库地址，打包工具有对应提示。远程 CI 尚未运行。
+离线页约 1.88 MB，运行时不需安装求解器。上述消费测试使用独立的本地 MoonBit 工作区。公开版可另行使用 `moon add Derk2006new/spanlab@0.1.0` 复核注册表安装。远程执行情况见 [GitHub Actions](https://github.com/Derk2006new/SpanLab/actions/workflows/ci.yml)。
 
 ## 复查失败路径
 

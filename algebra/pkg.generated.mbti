@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "local/spanlab/algebra"
+package "Derk2006new/spanlab/algebra"
 
 // Values
 pub fn dot(Array[Double], Array[Double]) -> Double raise

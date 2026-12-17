@@ -1,4 +1,4 @@
 import {
   "moonbitlang/core/json",
-  "local/spanlab/algebra",
+  "Derk2006new/spanlab/algebra",
 }

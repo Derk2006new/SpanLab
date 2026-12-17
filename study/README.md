@@ -27,7 +27,7 @@ python tools/study_oracle.py
 
 ## 在 MoonBit 应用中调用
 
-在 `moon.pkg` 导入 `"local/spanlab/study" @study` 和 `"local/spanlab/frame" @frame`。下例写在可抛错函数内，`model` 的第 0 根杆是由左到右、长度大于 4 m 的梁，`base` 是基础工况。数组下标从 0 开始。
+在 `moon.pkg` 导入 `"Derk2006new/spanlab/study" @study` 和 `"Derk2006new/spanlab/frame" @frame`。下例写在可抛错函数内，`model` 的第 0 根杆是由左到右、长度大于 4 m 的梁，`base` 是基础工况。数组下标从 0 开始。
 
 ```moonbit
 let path : Array[@study.Leg] = [{ bar: 0, reverse: false }]

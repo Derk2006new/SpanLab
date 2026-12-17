@@ -1,6 +1,8 @@
-name = "local/spanlab"
+name = "Derk2006new/spanlab"
 
 version = "0.1.0"
+
+repository = "https://github.com/Derk2006new/SpanLab"
 
 license = "MIT"
 

@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "local/spanlab/crossing"
+package "Derk2006new/spanlab/crossing"
 
 import {
-  "local/spanlab/frame",
-  "local/spanlab/study",
+  "Derk2006new/spanlab/frame",
+  "Derk2006new/spanlab/study",
   "moonbitlang/core/json",
 }
 

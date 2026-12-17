@@ -1,6 +1,6 @@
 import {
   "moonbitlang/core/json",
   "moonbitlang/core/math",
-  "local/spanlab/algebra",
-  "local/spanlab/frame",
+  "Derk2006new/spanlab/algebra",
+  "Derk2006new/spanlab/frame",
 }

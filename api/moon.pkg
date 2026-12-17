@@ -1,14 +1,14 @@
 import {
-  "local/spanlab/crossing",
-  "local/spanlab/identify",
-  "local/spanlab/section",
-  "local/spanlab/refine",
-  "local/spanlab/exchange",
-  "local/spanlab/study",
+  "Derk2006new/spanlab/crossing",
+  "Derk2006new/spanlab/identify",
+  "Derk2006new/spanlab/section",
+  "Derk2006new/spanlab/refine",
+  "Derk2006new/spanlab/exchange",
+  "Derk2006new/spanlab/study",
   "moonbitlang/core/json",
-  "local/spanlab/algebra",
-  "local/spanlab/frame",
-  "local/spanlab/dynamics",
+  "Derk2006new/spanlab/algebra",
+  "Derk2006new/spanlab/frame",
+  "Derk2006new/spanlab/dynamics",
 }
 
 pkgtype(kind: "foreign_library")

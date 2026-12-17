@@ -2,7 +2,18 @@
 
 在 MoonBit 中计算平面梁、刚架和桁架的静力与振动响应。核心问题是移动荷载在什么位置、以什么速度经过结构时，会产生多大的响应。给定一套节点、材料、约束和路径，程序可以找到准静态控制位置，回放该位置的内力，再比较不同速度下的位移时程。全部求解代码使用 MoonBit，计算时不调用 Python、原生库或网络服务。
 
-**本地候选版 0.1.0**　模块名 `local/spanlab`　MIT 许可　支持 Wasm、Wasm GC、JavaScript。模块尚未公开发布。
+**SpanLab 0.1.0**　[GitHub](https://github.com/Derk2006new/SpanLab) · [Mooncakes](https://mooncakes.io/docs/Derk2006new/spanlab) · [CI](https://github.com/Derk2006new/SpanLab/actions/workflows/ci.yml) · MIT
+
+支持 Wasm、Wasm GC、JavaScript。在已有 MoonBit 工程中运行 `moon add Derk2006new/spanlab@0.1.0`，然后按需在调用包的 `moon.pkg` 中导入子包。
+
+```moonbit
+import {
+  "Derk2006new/spanlab/frame" @frame,
+  "Derk2006new/spanlab/study" @study,
+}
+```
+
+在 [cmd/demo](cmd/demo/main.mbt) 查看完整调用。该示例比较等总力的集中轮载和分布接触区，再用独立的静力计算回放峰值。
 
 ## 一分钟复现
 

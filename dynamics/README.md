@@ -28,7 +28,7 @@ node tools/run.mjs step.json
 
 ## 把静力模型用于振动计算
 
-调用模块导入 `"local/spanlab/frame" @frame` 和 `"local/spanlab/dynamics" @dynamics`。以下代码可置于可抛错的函数或测试中。该模型的自由端沿 x 振动，杆的轴向刚度 EA/L 为 32，端部质量为 2，第一阶圆频率应为 4 rad/s。
+调用模块导入 `"Derk2006new/spanlab/frame" @frame` 和 `"Derk2006new/spanlab/dynamics" @dynamics`。以下代码可置于可抛错的函数或测试中。该模型的自由端沿 x 振动，杆的轴向刚度 EA/L 为 32，端部质量为 2，第一阶圆频率应为 4 rad/s。
 
 ```moonbit
 let model : @frame.Model = {

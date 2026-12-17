@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>SpanLab · 平面结构实验室</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wide"><div class="brand"><svg width="42" height="32" viewBox="0 0 42 32" fill="none" aria-hidden="true"><path stroke="#64dcc4" stroke-width="3.2" d="M2 24L13 7 24 24 34 7 41 18M3 24H41"/><path stroke="white" stroke-width="2.4" d="M13 6H34M13 6V25M34 6V25"/></svg>SpanLab<span>平面结构实验室</span></div><div class="tag"><i></i>本地计算 <b>MOONBIT &nbsp; / &nbsp; 0.1.0</b></div></div></header>
+<main class="wide">
+<aside>
+<small>选择算例</small>
+<nav id="presets" aria-label="示例模型"></nav>
+<section id="control"><div class="row"><label for="scale" id="scaleTitle">荷载系数</label><output id="factor"></output></div><input type="range" id="scale" min="20" max="200" step="5" value="100"><div class="row muted"><span>0.2 ×</span><button class="plain" id="reset">恢复原值</button><span>2.0 ×</span></div></section>
+<div class="actions"><button id="edit">编辑或导入 JSON</button><button id="save">导出计算结果 ↓</button><button id="svg">保存结构图 SVG ↓</button></div>
+<details><summary>模型与单位</summary><p>输入采用 m、N、kg、s。图中位移以 mm 表示。右、上、逆时针为正。灰线为初始几何，橙色箭头标示荷载方向，长度仅作示意。内力沿杆件局部轴投影。</p><p>小位移线弹性模型，仅用于教学与数值复核。移动荷载取准静态响应。</p></details>
+<details><summary>开源许可</summary><pre>__LICENSES__</pre></details>
+</aside>
+<article>
+<div class="title"><div><small id="kind"></small><h1 id="heading">正在加载求解器</h1></div><span id="meta"></span></div>
+<p id="caption"></p>
+<p id="error" role="alert" hidden></p>
+<div id="report" hidden>
+<div id="metrics"></div>
+<section id="picture">
+<div class="row wrap"><h2>结构与响应</h2><div class="switch" id="field"><button data-field="shape">变形</button><button data-field="moment">弯矩</button><button data-field="shear">剪力</button><button data-field="axial">轴力</button></div></div>
+<div id="drawing"></div>
+<div class="row legend wrap"><span id="annotation"></span><span id="balance"></span></div>
+</section>
+<section id="travel">
+<div class="row wrap"><h2>移动响应曲线</h2><select id="probe" aria-label="选择观测量"></select></div>
+<div id="plot"></div>
+<div id="transport"><button id="play" aria-label="播放或暂停">▶</button><input aria-label="前缘位置" type="range" id="position" min="0" max="10000" step="1"><output id="station"></output><button id="min">最小值</button><button id="max">最大值</button></div>
+<p id="hint"></p>
+</section>
+<section id="table"></section>
+<details id="raw"><summary>完整计算结果 · JSON</summary><pre id="payload"></pre></details>
+</div>
+</article>
+</main>
+<dialog id="editor">
+<div class="row wrap"><h2>输入任务</h2><select id="example" aria-label="读取内置任务"></select></div>
+<p>可读取本机 JSON 文件，或直接修改参数。点击运行后在本页求解。</p>
+<textarea id="source" aria-label="任务 JSON" spellcheck="false"></textarea>
+<p id="editorError" role="alert" hidden></p>
+<div class="row wrap"><div><input type="file" id="file" accept=".json,application/json" hidden><button id="open">本地文件</button> <button id="request">下载输入</button></div><div><button id="cancel">取消</button> <button id="apply">运行任务 →</button></div></div>
+</dialog>
+<script type="module">/*APP*/</script>
+</body>
+</html>

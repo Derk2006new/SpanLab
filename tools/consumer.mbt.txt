@@ -1,0 +1,47 @@
+fn beam() -> @frame.Model raise Error {
+  let p=@section.rectangle(0.1,0.2).properties()
+  let b=p.apply_to({a:0,b:1,e:2.0e11,area:1.0,inertia:1.0,density:7800.0,truss:false,release_a:false,release_b:false})
+  {nodes:[{x:0.0,y:0.0},{x:4.0,y:0.0}],members:[b],springs:[],
+    supports:[{dof:0,value:0.0},{dof:1,value:0.0},{dof:2,value:0.0}]}
+}
+
+test "external module solves a tip load and reuses its matrix" {
+  let m=beam()
+  let f=@frame.empty_load()
+  f.nodal.push({dof:4,value: -1000.0})
+  let system=@frame.prepare(m)
+  let s=system.solve(f)
+  assert_true((s.displacements[4]+0.0016).abs()<1.0e-11)
+  assert_true((s.reactions[2]-4000.0).abs()<1.0e-6)
+  assert_true(@frame.work_balance(m,f,s).relative_defect<1.0e-10)
+  assert_true(system.solve(@frame.empty_load()).reactions[1]==0.0)
+}
+
+test "external module identifies a tip force" {
+  let f=@frame.empty_load()
+  f.nodal.push({dof:4,value: -1.0})
+  let plan=@identify.prepare(beam(),[{name:"force",load:f}],[{kind:"reaction",name:"R",index:1,x:0.0,right:true}])
+  let fit=plan.fit([{name:"R",value:2500.0,sigma:2.0}])
+  assert_true((fit.estimates[0].scale-2500.0).abs()<1.0e-6)
+}
+
+test "two independent passage APIs share a refined route" {
+  let mesh=@refine.uniform(beam(),4)
+  let path=mesh.route([{bar:0,reverse:false}])
+  let probe : @study.Probe={kind:"reaction",index:1,name:"R",x:0.0,right:true}
+  let line=@study.influence(mesh.model,path,[probe])
+  let patch=line.sweep([{offset:0.0,extent:2.0,intensity:1000.0}])
+  assert_true((patch.sample(3.0)[0]-2000.0).abs()<1.0e-6)
+  let bridge=@crossing.prepare(mesh.model,path,[{offset:0.0,weight:1000.0}],[4],3)
+  let r=bridge.run({speed:20.0,dt:0.001,damping:0.02,tail:0.01})
+  let modes=@dynamics.prepare(mesh.model).modes(3)
+  assert_true((modes[0].frequency_hz-r.frequencies_hz[0]).abs()<1.0e-9)
+  assert_true((r.indicators[0].static_peak.value+0.0016).abs()<1.0e-10)
+}
+
+test "mesh parser rejects unrelated text" {
+  let result=try Some(@exchange.read_msh("not a mesh")) catch {_=>None}
+  assert_true(result is None)
+  let f=@algebra.factor([2.0],1)
+  assert_true((f.solve([8.0])[0]-4.0).abs()<1.0e-12)
+}

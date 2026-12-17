@@ -1,0 +1,138 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/spanlab/crossing"
+
+import {
+  "local/spanlab/frame",
+  "local/spanlab/study",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn convergence(@frame.Model, Array[@study.Leg], Array[@study.Axle], Array[Int32], Double, Double, Double, Array[Level], nodal? : Array[Double], fx? : Double, fy? : Double) -> Array[Step] raise
+
+pub fn prepare(@frame.Model, Array[@study.Leg], Array[@study.Axle], Array[Int32], Int32, nodal? : Array[Double], fx? : Double, fy? : Double) -> Bridge raise
+
+// Errors
+pub(all) suberror CrossingError {
+  BadCrossing(String)
+  Resolution(String)
+  Overflow(String)
+}
+
+// Types and methods
+pub struct Bridge {
+  // private fields
+}
+pub fn Bridge::check_peaks(Self, Run) -> PeakCheck raise
+pub fn Bridge::run(Self, Run) -> Response raise
+pub fn Bridge::scan(Self, Array[Run]) -> Survey raise
+
+pub(all) struct Difference {
+  dof : Int32
+  rms_previous : Double
+  rms_current : Double
+  rms_difference : Double
+  relative_rms : Double?
+  similarity : Double?
+  change_in_peak : Double
+  change_in_arrival : Double
+  static_peak_change : Double
+} derive(ToJson)
+pub fn Difference::to_json(Self) -> Json
+
+pub(all) struct History {
+  dof : Int32
+  quasi_static : Array[Double]
+  displacement : Array[Double]
+  velocity : Array[Double]
+  acceleration : Array[Double]
+} derive(ToJson)
+pub fn History::to_json(Self) -> Json
+
+pub(all) struct Indicator {
+  dof : Int32
+  static_peak : @study.Peak
+  signed_peak : Double
+  peak_time : Double
+  after_exit : Bool
+  amplification : Double?
+  max_modal_static_error : Double
+} derive(ToJson)
+pub fn Indicator::to_json(Self) -> Json
+
+pub(all) struct Level {
+  divisions : Int32
+  modes : Int32
+  dt : Double
+} derive(ToJson, @json.FromJson)
+pub fn Level::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Level::to_json(Self) -> Json
+
+pub(all) struct PeakCheck {
+  coarse : Summary
+  fine : Summary
+  max_change : Array[Double]
+  peak_time_change : Array[Double]
+} derive(ToJson)
+pub fn PeakCheck::to_json(Self) -> Json
+
+pub(all) struct Response {
+  speed : Double
+  exit_time : Double
+  time : Array[Double]
+  frequencies_hz : Array[Double]
+  traces : Array[History]
+  indicators : Array[Indicator]
+} derive(ToJson)
+pub fn Response::compare(Self, Self) -> Array[Difference] raise
+pub fn Response::resample(Self, Int32, Array[Double]) -> Array[Double] raise
+pub fn Response::to_json(Self) -> Json
+pub fn Response::window_peaks(Self, Double, Double) -> Array[TimedPeak] raise
+
+pub(all) struct Run {
+  speed : Double
+  dt : Double
+  damping : Double
+  tail : Double
+} derive(ToJson, @json.FromJson)
+pub fn Run::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Run::to_json(Self) -> Json
+
+pub(all) struct Step {
+  level : Level
+  changed : String
+  nodes : Int32
+  frequencies_hz : Array[Double]
+  samples : Int32
+  indicators : Array[Indicator]
+  difference : Array[Difference]
+} derive(ToJson)
+pub fn Step::to_json(Self) -> Json
+
+pub(all) struct Summary {
+  speed : Double
+  samples : Int32
+  exit_time : Double
+  indicators : Array[Indicator]
+} derive(ToJson)
+pub fn Summary::to_json(Self) -> Json
+
+pub(all) struct Survey {
+  runs : Array[Summary]
+  governing : Array[Int32]
+  frequencies_hz : Array[Double]
+} derive(ToJson)
+pub fn Survey::to_json(Self) -> Json
+
+pub(all) struct TimedPeak {
+  dof : Int32
+  time : Double
+  value : Double
+  left_sample : Int32
+  right_sample : Int32
+} derive(ToJson)
+pub fn TimedPeak::to_json(Self) -> Json
+
+// Type aliases
+
+// Traits

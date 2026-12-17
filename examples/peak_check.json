@@ -1,0 +1,198 @@
+{
+  "operation": "peak_check",
+  "model": {
+    "nodes": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 2.5,
+        "y": 0
+      },
+      {
+        "x": 5,
+        "y": 0
+      },
+      {
+        "x": 7.5,
+        "y": 0
+      },
+      {
+        "x": 10,
+        "y": 0
+      },
+      {
+        "x": 12.5,
+        "y": 0
+      },
+      {
+        "x": 15,
+        "y": 0
+      },
+      {
+        "x": 17.5,
+        "y": 0
+      },
+      {
+        "x": 20,
+        "y": 0
+      }
+    ],
+    "members": [
+      {
+        "a": 0,
+        "b": 1,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": true,
+        "release_b": false
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 4,
+        "b": 5,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 5,
+        "b": 6,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 6,
+        "b": 7,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": false
+      },
+      {
+        "a": 7,
+        "b": 8,
+        "e": 200000000000,
+        "area": 0.05,
+        "inertia": 0.0005,
+        "density": 7850,
+        "truss": false,
+        "release_a": false,
+        "release_b": true
+      }
+    ],
+    "supports": [
+      {
+        "dof": 0,
+        "value": 0
+      },
+      {
+        "dof": 1,
+        "value": 0
+      },
+      {
+        "dof": 25,
+        "value": 0
+      }
+    ],
+    "springs": []
+  },
+  "path": [
+    {
+      "bar": 0,
+      "reverse": false
+    },
+    {
+      "bar": 1,
+      "reverse": false
+    },
+    {
+      "bar": 2,
+      "reverse": false
+    },
+    {
+      "bar": 3,
+      "reverse": false
+    },
+    {
+      "bar": 4,
+      "reverse": false
+    },
+    {
+      "bar": 5,
+      "reverse": false
+    },
+    {
+      "bar": 6,
+      "reverse": false
+    },
+    {
+      "bar": 7,
+      "reverse": false
+    }
+  ],
+  "axles": [
+    {
+      "offset": 0,
+      "weight": 10000
+    }
+  ],
+  "dofs": [
+    13
+  ],
+  "count": 4,
+  "input": {
+    "speed": 40,
+    "dt": 0.001,
+    "damping": 0.02,
+    "tail": 0.35
+  }
+}

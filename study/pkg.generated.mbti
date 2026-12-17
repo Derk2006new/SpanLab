@@ -19,6 +19,8 @@ pub fn influence(@frame.Model, Array[Leg], Array[Probe], fx? : Double, fy? : Dou
 
 pub fn moving(@frame.Model, @frame.Load, Array[Leg], Array[Axle], Array[Probe], fx? : Double, fy? : Double) -> Passage raise
 
+pub fn project(@frame.Model, Array[Leg], Array[Axle], Array[VirtualMotion], fx? : Double, fy? : Double) -> Projection raise
+
 pub fn vehicle_load(@frame.Model, Array[Leg], Array[Axle], Double, fx? : Double, fy? : Double, cuts? : Array[Probe]) -> @frame.Load raise
 
 // Errors
@@ -146,6 +148,11 @@ pub(all) struct Probe {
 pub fn Probe::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Probe::to_json(Self) -> Json
 
+pub(all) struct Projection {
+  events : Array[Double]
+  tracks : Array[Track]
+}
+
 pub(all) struct Sweep {
   length : Double
   finish : Double
@@ -172,6 +179,11 @@ pub(all) struct Track {
   integral : Double
 } derive(ToJson)
 pub fn Track::to_json(Self) -> Json
+
+pub(all) struct VirtualMotion {
+  nodal : Array[Double]
+  hinges : Map[Int32, Double]
+}
 
 // Type aliases
 

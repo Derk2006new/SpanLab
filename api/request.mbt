@@ -112,6 +112,28 @@ fn execute(o : Map[String, Json]) -> Json raise Error {
     "refine" | "convergence" => refine_job(op, o)
     "identify" => inference_job(o)
     "vehicle" => vehicle_job(o)
+    "crossing_convergence" => {
+      fields(o, [
+        "model", "path", "axles", "dofs", "speed", "damping", "tail", "levels", "nodal_mass",
+        "fx", "fy",
+      ])
+      Json(
+        @crossing.convergence(
+          read(o, "model"),
+          read(o, "path"),
+          read(o, "axles"),
+          read(o, "dofs"),
+          read(o, "speed"),
+          read(o, "damping"),
+          read(o, "tail"),
+          read(o, "levels"),
+          nodal=optional(o, "nodal_mass", []),
+          fx=optional(o, "fx", 0.0),
+          fy=optional(o, "fy", -1.0),
+        ),
+      )
+    }
+    "crossing" | "speeds" | "peak_check" => crossing_job(op, o)
     "sweep" | "block" => block_job(op, o)
     "diagram" => diagram(o)
     "envelope" => {
@@ -153,6 +175,9 @@ fn execute(o : Map[String, Json]) -> Json raise Error {
 fn describe(e : Error) -> String {
   match e {
     Input(s)
+    | @crossing.BadCrossing(s)
+    | @crossing.Resolution(s)
+    | @crossing.Overflow(s)
     | @identify.InvalidReading(s)
     | @identify.NotObservable(s)
     | @identify.BadFit(s)

@@ -7,7 +7,8 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Playwright 1.60 cannot provision Chromium dependencies on Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +29,9 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
       - name: Check, build, test, package and compare
-        run: python tools/verify.py --browser
+        run: |
+          moon version
+          python tools/verify.py --browser
       - uses: actions/upload-artifact@v4
         if: always()
         with:

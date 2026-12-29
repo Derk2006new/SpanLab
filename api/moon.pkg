@@ -14,5 +14,5 @@ import {
 pkgtype(kind: "foreign_library")
 
 options(
-  link: { "js": { "exports": [ "analyze" ], "format": "esm" } },
+  link: { "js": { "format": "esm" } },
 )

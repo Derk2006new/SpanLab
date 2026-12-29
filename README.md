@@ -74,6 +74,8 @@ python -m playwright install chromium
 python tools/verify.py --browser
 ```
 
+当前本地复验和 CI 使用固定工具链 `moonc v1.0.0-rc3+59b6157b9`；运行 `moon version --all` 确认版本。验证脚本同时运行各支持后端的 debug 和 release 测试。
+
 该命令执行三后端检查、编译及测试，对公开接口、外部数值基准、离线页面与实际模块压缩包进行验证。结果写入 `_build/validation`。验收脚本不登录、不推送、不发布。独立消费测试要求项目父目录可创建临时目录。
 
 ## 适用边界

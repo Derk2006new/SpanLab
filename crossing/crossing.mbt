@@ -16,12 +16,13 @@ fn number(x : Double) -> Double raise Error {
 ///|
 /// Travel and ring-down options. dt is the maximum output interval.
 /// Each axle arrival and departure is retained on the output grid.
+#derive(FromJson, ToJson)
 pub(all) struct Run {
   speed : Double
   dt : Double
   damping : Double
   tail : Double
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend Run with ToJson::{to_json}
@@ -30,18 +31,20 @@ pub extend Run with ToJson::{to_json}
 pub extend Run with @json.FromJson::{from_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct History {
   dof : Int32
   quasi_static : Array[Double]
   displacement : Array[Double]
   velocity : Array[Double]
   acceleration : Array[Double]
-} derive(ToJson)
+}
 
 ///|
 pub extend History with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Indicator {
   dof : Int32
   static_peak : @study.Peak
@@ -50,12 +53,13 @@ pub(all) struct Indicator {
   after_exit : Bool
   amplification : Double?
   max_modal_static_error : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Indicator with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Response {
   speed : Double
   exit_time : Double
@@ -63,7 +67,7 @@ pub(all) struct Response {
   frequencies_hz : Array[Double]
   traces : Array[History]
   indicators : Array[Indicator]
-} derive(ToJson)
+}
 
 ///|
 pub extend Response with ToJson::{to_json}
@@ -72,11 +76,11 @@ pub extend Response with ToJson::{to_json}
 /// Reuse both the full static influence lines and the projected polynomial
 /// force histories at every speed. The prepared vectors are immutable
 /// snapshots; later edits to the input model do not affect a run.
-pub struct Bridge {
-  priv modes : Array[@dynamics.Mode]
-  priv reference : @study.Passage
-  priv force : @study.Projection
-  priv dofs : Array[Int32]
+struct Bridge {
+  modes : Array[@dynamics.Mode]
+  reference : @study.Passage
+  force : @study.Projection
+  dofs : Array[Int32]
 }
 
 ///|

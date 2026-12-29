@@ -153,10 +153,11 @@ pub fn Properties::apply_to(
 }
 
 ///|
+#derive(ToJson)
 pub(all) struct FiberStress {
   top : Double
   bottom : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend FiberStress with ToJson::{to_json}

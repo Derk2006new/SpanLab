@@ -1,11 +1,12 @@
 ///|
 /// Refine one variable at a time to distinguish mesh, truncation and
 /// time sampling effects. Keep speed, mass distribution and damping fixed.
+#derive(FromJson, ToJson)
 pub(all) struct Level {
   divisions : Int32
   modes : Int32
   dt : Double
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend Level with ToJson::{to_json}
@@ -14,6 +15,7 @@ pub extend Level with ToJson::{to_json}
 pub extend Level with @json.FromJson::{from_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Step {
   level : Level
   changed : String
@@ -22,7 +24,7 @@ pub(all) struct Step {
   samples : Int32
   indicators : Array[Indicator]
   difference : Array[Difference]
-} derive(ToJson)
+}
 
 ///|
 pub extend Step with ToJson::{to_json}

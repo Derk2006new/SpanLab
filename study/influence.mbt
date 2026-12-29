@@ -1,11 +1,11 @@
 ///|
 /// A spatial influence line for each probe. The prepared data contains
 /// unit-load increments only, independent of settlements and dead loads.
-pub struct Influence {
-  priv knots : Array[Double]
-  priv segments : Array[Array[Cubic]]
-  priv ordinates : Array[Array[Double]]
-  priv probes : Array[Probe]
+struct Influence {
+  knots : Array[Double]
+  segments : Array[Array[Cubic]]
+  ordinates : Array[Array[Double]]
+  probes : Array[Probe]
 }
 
 ///|

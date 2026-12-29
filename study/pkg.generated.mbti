@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "Derk2006new/spanlab/study"
 
 import {
@@ -32,50 +32,57 @@ pub(all) suberror StudyError {
 }
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Axle {
   offset : Double
   weight : Double
-} derive(ToJson, @json.FromJson)
-pub fn Axle::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Axle::to_json(Self) -> Json
+}
+pub fn Axle::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Axle::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Block {
   offset : Double
   extent : Double
   intensity : Double
-} derive(ToJson, @json.FromJson)
-pub fn Block::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Block::to_json(Self) -> Json
+}
+pub fn Block::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Block::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct BlockTrack {
   minimum : Peak
   maximum : Peak
   pieces : Array[SweepPiece]
   closure : Double
-} derive(ToJson)
-pub fn BlockTrack::to_json(Self) -> Json
+}
+pub fn BlockTrack::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Case {
   name : String
   load : @frame.Load
-} derive(ToJson, @json.FromJson)
-pub fn Case::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Case::to_json(Self) -> Json
+}
+pub fn Case::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Case::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Combination {
   name : String
   factors : Array[Factor]
-} derive(ToJson, @json.FromJson)
-pub fn Combination::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Combination::to_json(Self) -> Json
+}
+pub fn Combination::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Combination::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Control {
   name : String
   index : Int32
   value : Double
-} derive(ToJson)
-pub fn Control::to_json(Self) -> Json
+}
+pub fn Control::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Cubic {
   x0 : Double
   x1 : Double
@@ -83,42 +90,44 @@ pub(all) struct Cubic {
   c1 : Double
   c2 : Double
   c3 : Double
-} derive(ToJson)
-pub fn Cubic::to_json(Self) -> Json
+}
+pub fn Cubic::to_json(Self) -> @json.Json
 pub fn Cubic::value(Self, Double) -> Double raise
 
+#derive(@json.ToJson)
 pub(all) struct Envelope {
   names : Array[String]
   probes : Array[Probe]
   values : Array[Array[Double]]
   minima : Array[Control]
   maxima : Array[Control]
-} derive(ToJson)
+}
 pub fn Envelope::governing(Self, Int32, maximum? : Bool) -> Array[Double] raise
-pub fn Envelope::to_json(Self) -> Json
+pub fn Envelope::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Factor {
   source : String
   scale : Double
-} derive(ToJson, @json.FromJson)
-pub fn Factor::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Factor::to_json(Self) -> Json
-
-pub struct Influence {
-  // private fields
 }
+pub fn Factor::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Factor::to_json(Self) -> @json.Json
+
+type Influence
 pub fn Influence::apply(Self, Array[Axle], baseline? : Array[Double]?) -> Passage raise
 pub fn Influence::length(Self) -> Double
 pub fn Influence::line(Self) -> Passage raise
 pub fn Influence::sweep(Self, Array[Block], baseline? : Array[Double]) -> Sweep raise
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Leg {
   bar : Int32
   reverse : Bool
-} derive(ToJson, @json.FromJson)
-pub fn Leg::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Leg::to_json(Self) -> Json
+}
+pub fn Leg::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Leg::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Passage {
   length : Double
   finish : Double
@@ -126,33 +135,36 @@ pub(all) struct Passage {
   baseline : Array[Double]
   events : Array[Double]
   tracks : Array[Track]
-} derive(ToJson)
+}
 pub fn Passage::integrate(Self, Double, Double) -> Array[Double] raise
 pub fn Passage::sample(Self, Double, side? : String) -> Array[Double] raise
-pub fn Passage::to_json(Self) -> Json
+pub fn Passage::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Peak {
   position : Double
   value : Double
   side : String
-} derive(ToJson)
-pub fn Peak::to_json(Self) -> Json
+}
+pub fn Peak::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Probe {
   name : String
   kind : String
   index : Int32
   x : Double
   right : Bool
-} derive(ToJson, @json.FromJson)
-pub fn Probe::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Probe::to_json(Self) -> Json
+}
+pub fn Probe::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Probe::to_json(Self) -> @json.Json
 
 pub(all) struct Projection {
   events : Array[Double]
   tracks : Array[Track]
 }
 
+#derive(@json.ToJson)
 pub(all) struct Sweep {
   length : Double
   finish : Double
@@ -160,25 +172,27 @@ pub(all) struct Sweep {
   baseline : Array[Double]
   probes : Array[Probe]
   tracks : Array[BlockTrack]
-} derive(ToJson)
+}
 pub fn Sweep::sample(Self, Double) -> Array[Double] raise
-pub fn Sweep::to_json(Self) -> Json
+pub fn Sweep::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct SweepPiece {
   initial : Double
   slope : Cubic
-} derive(ToJson)
-pub fn SweepPiece::to_json(Self) -> Json
+}
+pub fn SweepPiece::to_json(Self) -> @json.Json
 pub fn SweepPiece::value(Self, Double) -> Double raise
 
+#derive(@json.ToJson)
 pub(all) struct Track {
   minimum : Peak
   maximum : Peak
   pieces : Array[Cubic]
   values : Array[Double]
   integral : Double
-} derive(ToJson)
-pub fn Track::to_json(Self) -> Json
+}
+pub fn Track::to_json(Self) -> @json.Json
 
 pub(all) struct VirtualMotion {
   nodal : Array[Double]

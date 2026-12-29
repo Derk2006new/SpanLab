@@ -1,9 +1,10 @@
 ///|
+#derive(FromJson, ToJson)
 priv struct GroupForce {
   group : Int32
   fx : Double
   fy : Double
-} derive(FromJson, ToJson)
+}
 
 ///|
 fn mesh_job(o : Map[String, Json]) -> Json raise Error {

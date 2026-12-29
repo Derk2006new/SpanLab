@@ -1,13 +1,14 @@
 ///|
 /// An estimate of the underlying response, excluding noise at a future sensor.
 /// The response vector and covariance rows follow the order of the targets.
+#derive(ToJson)
 pub(all) struct Inference {
   fit : Fit
   targets : Array[@study.Probe]
   mean : Array[Double]
   standard_error : Array[Double]
   covariance : Array[Array[Double]]
-} derive(ToJson)
+}
 
 ///|
 pub extend Inference with ToJson::{to_json}

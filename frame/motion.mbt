@@ -1,6 +1,7 @@
 ///|
 /// Local field plus the global displacement components at a candidate
 /// extremum. Distances are measured from the first end of a member.
+#derive(ToJson)
 pub(all) struct Motion {
   x : Double
   u : Double
@@ -8,7 +9,7 @@ pub(all) struct Motion {
   rotation : Double
   dx : Double
   dy : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Motion with ToJson::{to_json}

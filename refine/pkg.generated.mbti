@@ -1,9 +1,10 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "Derk2006new/spanlab/refine"
 
 import {
   "Derk2006new/spanlab/frame",
   "Derk2006new/spanlab/study",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -23,6 +24,7 @@ pub(all) suberror RefinementError {
 }
 
 // Types and methods
+#derive(@json.ToJson)
 pub(all) struct Invariance {
   coarse : Array[Double]
   refined : Array[Double]
@@ -30,9 +32,10 @@ pub(all) struct Invariance {
   energy_before : Double
   energy_after : Double
   reaction_change : Double
-} derive(ToJson)
-pub fn Invariance::to_json(Self) -> Json
+}
+pub fn Invariance::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct MeshLevel {
   divisions : Int32
   nodes : Int32
@@ -42,8 +45,8 @@ pub(all) struct MeshLevel {
   residuals : Array[Double]
   changes : Array[Double?]
   shape_agreement : Array[Double?]
-} derive(ToJson)
-pub fn MeshLevel::to_json(Self) -> Json
+}
+pub fn MeshLevel::to_json(Self) -> @json.Json
 
 pub struct Refinement {
   model : @frame.Model
@@ -57,14 +60,15 @@ pub fn Refinement::masses(Self, Array[Double]) -> Array[Double] raise
 pub fn Refinement::probe(Self, @study.Probe) -> @study.Probe raise
 pub fn Refinement::route(Self, Array[@study.Leg]) -> Array[@study.Leg] raise
 
+#derive(@json.ToJson)
 pub(all) struct Segment {
   child : Int32
   parent : Int32
   left : Double
   right : Double
   length : Double
-} derive(ToJson)
-pub fn Segment::to_json(Self) -> Json
+}
+pub fn Segment::to_json(Self) -> @json.Json
 
 // Type aliases
 

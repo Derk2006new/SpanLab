@@ -2,13 +2,14 @@
 /// A peak of the cubic displacement interpolant on a selected time window.
 /// Adjacent samples bracket the candidate. A root of the interpolant
 /// is an estimate, not an exact extremum of the continuous oscillator.
+#derive(ToJson)
 pub(all) struct TimedPeak {
   dof : Int32
   time : Double
   value : Double
   left_sample : Int32
   right_sample : Int32
-} derive(ToJson)
+}
 
 ///|
 pub extend TimedPeak with ToJson::{to_json}

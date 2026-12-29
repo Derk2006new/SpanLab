@@ -1,10 +1,11 @@
 ///|
 /// A section station. Two stations can have the same x at a point load.
+#derive(ToJson)
 pub(all) struct Station {
   x : Double
   right : Bool
   value : Section
-} derive(ToJson)
+}
 
 ///|
 pub extend Station with ToJson::{to_json}

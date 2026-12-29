@@ -1,4 +1,5 @@
 ///|
+#derive(ToJson)
 pub(all) struct MeshLevel {
   divisions : Int32
   nodes : Int32
@@ -8,7 +9,7 @@ pub(all) struct MeshLevel {
   residuals : Array[Double]
   changes : Array[Double?]
   shape_agreement : Array[Double?]
-} derive(ToJson)
+}
 
 ///|
 pub extend MeshLevel with ToJson::{to_json}
@@ -117,6 +118,7 @@ pub fn convergence(
 }
 
 ///|
+#derive(ToJson)
 pub(all) struct Invariance {
   coarse : Array[Double]
   refined : Array[Double]
@@ -124,7 +126,7 @@ pub(all) struct Invariance {
   energy_before : Double
   energy_after : Double
   reaction_change : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Invariance with ToJson::{to_json}

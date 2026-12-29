@@ -214,14 +214,39 @@ fn describe(e : Error) -> String {
 }
 
 ///|
+/// Keep the public request depth bound independent of the stack-safe RC3 parser.
+/// Quoted delimiters and escaped quotes are not structural nesting.
+fn check_json_depth(text : String) -> Unit raise InputError {
+  let mut depth = 0
+  let mut quoted = false
+  let mut escaped = false
+  for ch in text.iter() {
+    if quoted {
+      if escaped {
+        escaped = false
+      } else if ch == '\\' {
+        escaped = true
+      } else if ch == '"' {
+        quoted = false
+      }
+    } else if ch == '"' {
+      quoted = true
+    } else if ch == '{' || ch == '[' {
+      depth = depth + 1
+      guard depth <= 48 else { raise Input("JSON nesting limit exceeded") }
+    } else if ch == '}' || ch == ']' {
+      depth = depth - 1
+    }
+  }
+}
+
+///|
+#export_name("analyze")
 pub fn analyze(text : String) -> String {
   let answer : Json = try {
     guard text.length() <= 16777216 else { raise Input("job is too large") }
-    let json = @json.parse(
-      text,
-      reject_duplicate_keys=true,
-      max_nesting_depth=48,
-    )
+    check_json_depth(text)
+    let json = @json.parse(text, reject_duplicate_keys=true)
     guard json is Object(obj) else { raise Input("expected a JSON object") }
     let result = execute(obj)
     { "ok": true, "result": result }

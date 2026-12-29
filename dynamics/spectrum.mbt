@@ -1,13 +1,14 @@
 ///|
 /// Linear base acceleration between adjacent samples. The observation
 /// grid is refined uniformly by subdivisions without changing that input.
+#derive(FromJson, ToJson)
 pub(all) struct SpectrumInput {
   dt : Double
   acceleration : Array[Double]
   periods : Array[Double]
   damping : Double
   subdivisions : Int32
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend SpectrumInput with ToJson::{to_json}
@@ -18,6 +19,7 @@ pub extend SpectrumInput with @json.FromJson::{from_json}
 ///|
 /// Positive magnitudes, with the first time each grid maximum occurs.
 /// A zero period identifies a rigid oscillator and reports the ground peak.
+#derive(ToJson)
 pub(all) struct Peak {
   period : Double
   displacement : Double
@@ -28,7 +30,7 @@ pub(all) struct Peak {
   displacement_time : Double
   velocity_time : Double
   acceleration_time : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Peak with ToJson::{to_json}

@@ -23,6 +23,7 @@ pub(all) struct Mesh {
 ///|
 /// One section per physical line group. End releases are assigned separately
 /// so that subdividing a physical curve does not turn every node into a pin.
+#derive(FromJson, ToJson)
 pub(all) struct Property {
   group : Int32
   e : Double
@@ -30,7 +31,7 @@ pub(all) struct Property {
   inertia : Double
   density : Double
   truss : Bool
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend Property with ToJson::{to_json}
@@ -39,12 +40,13 @@ pub extend Property with ToJson::{to_json}
 pub extend Property with @json.FromJson::{from_json}
 
 ///|
+#derive(FromJson, ToJson)
 pub(all) struct Restraint {
   group : Int32
   dx : Bool
   dy : Bool
   rz : Bool
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend Restraint with ToJson::{to_json}

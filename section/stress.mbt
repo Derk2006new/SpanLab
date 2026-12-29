@@ -1,30 +1,33 @@
 ///|
+#derive(ToJson)
 pub(all) struct Extreme {
   x : Double
   right : Bool
   stress : Double
   axial : Double
   moment : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Extreme with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct FiberRange {
   minimum : Extreme
   maximum : Extreme
-} derive(ToJson)
+}
 
 ///|
 pub extend FiberRange with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct StressRange {
   top : FiberRange
   bottom : FiberRange
   checked : Int32
-} derive(ToJson)
+}
 
 ///|
 pub extend StressRange with ToJson::{to_json}

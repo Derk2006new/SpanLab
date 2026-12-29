@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "Derk2006new/spanlab/exchange"
 
 import {
@@ -33,6 +33,7 @@ pub fn Mesh::model(Self, Array[Property], Array[Restraint]) -> @frame.Model rais
 pub fn Mesh::point_force(Self, Int32, Double, Double, per_node? : Bool) -> Array[@frame.Nodal] raise
 pub fn Mesh::write_msh(Self, result? : @frame.Solution) -> String raise
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Property {
   group : Int32
   e : Double
@@ -40,18 +41,19 @@ pub(all) struct Property {
   inertia : Double
   density : Double
   truss : Bool
-} derive(ToJson, @json.FromJson)
-pub fn Property::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Property::to_json(Self) -> Json
+}
+pub fn Property::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Property::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Restraint {
   group : Int32
   dx : Bool
   dy : Bool
   rz : Bool
-} derive(ToJson, @json.FromJson)
-pub fn Restraint::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Restraint::to_json(Self) -> Json
+}
+pub fn Restraint::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Restraint::to_json(Self) -> @json.Json
 
 // Type aliases
 

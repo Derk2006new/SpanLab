@@ -1,11 +1,12 @@
 ///|
 /// A uniformly distributed block moving behind the reference position.
 /// Blocks can overlap. Intensity is force per unit path length.
+#derive(ToJson, FromJson)
 pub(all) struct Block {
   offset : Double
   extent : Double
   intensity : Double
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub extend Block with ToJson::{to_json}
@@ -16,26 +17,29 @@ pub extend Block with @json.FromJson::{from_json}
 ///|
 /// Quartic response stored as its derivative and value at x0. The
 /// derivative need not be continuous at a boundary, even though the value is.
+#derive(ToJson)
 pub(all) struct SweepPiece {
   initial : Double
   slope : Cubic
-} derive(ToJson)
+}
 
 ///|
 pub extend SweepPiece with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct BlockTrack {
   minimum : Peak
   maximum : Peak
   pieces : Array[SweepPiece]
   closure : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend BlockTrack with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Sweep {
   length : Double
   finish : Double
@@ -43,7 +47,7 @@ pub(all) struct Sweep {
   baseline : Array[Double]
   probes : Array[Probe]
   tracks : Array[BlockTrack]
-} derive(ToJson)
+}
 
 ///|
 pub extend Sweep with ToJson::{to_json}

@@ -9,10 +9,11 @@ pub(all) suberror SectionError {
 ///|
 /// x lies across the cross-section, y is the transverse direction in
 /// the plane of the frame. The solver needs the centroidal Ixx.
+#derive(FromJson, ToJson)
 pub(all) struct Vertex {
   x : Double
   y : Double
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend Vertex with ToJson::{to_json}
@@ -21,10 +22,11 @@ pub extend Vertex with ToJson::{to_json}
 pub extend Vertex with @json.FromJson::{from_json}
 
 ///|
+#derive(FromJson, ToJson)
 pub(all) struct Shape {
   outer : Array[Vertex]
   holes : Array[Array[Vertex]]
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend Shape with ToJson::{to_json}
@@ -33,6 +35,7 @@ pub extend Shape with ToJson::{to_json}
 pub extend Shape with @json.FromJson::{from_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Properties {
   area : Double
   cx : Double
@@ -50,7 +53,7 @@ pub(all) struct Properties {
   radius_x : Double
   radius_y : Double
   perimeter : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Properties with ToJson::{to_json}

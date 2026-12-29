@@ -101,7 +101,7 @@ def verify(browser):
     OUT.mkdir(exist_ok=True,parents=True)
     summary=OUT/"summary.json"
     summary.write_text('{"pass":false,"status":"incomplete"}\n',encoding="utf8")
-    data={"moon":run([MOON,"version"]).splitlines()[0],"node":run([NODE,"--version"]).strip(),
+    data={"moon":run([MOON,"version","--all"]).strip(),"node":run([NODE,"--version"]).strip(),
           "python":sys.version.split()[0],"targets":{}}
     run([MOON,"fmt","--check"])
     before=interfaces()
@@ -112,10 +112,12 @@ def verify(browser):
         for cmd in ("check","build"):
             run([MOON,cmd,"--target",target,"--frozen","--deny-warn"]+(["--release"] if cmd=="build" else []))
         total=tests(run([MOON,"test","--frozen","--target",target,"--deny-warn"]))
+        release_total=tests(run([MOON,"test","--frozen","--target",target,"--release","--deny-warn"]))
+        require(release_total==total,"debug/release test counts differ")
         demo=run([MOON,"run","cmd/demo","--target",target,"--frozen","--deny-warn"])
         require("Static replay" in demo and "Point contact" in demo,"demo incomplete")
         (OUT/f"demo-{target}.txt").write_text(demo,encoding="utf8")
-        data["targets"][target]={"check":True,"release_build":True,"tests":total,"demo":True}
+        data["targets"][target]={"check":True,"release_build":True,"tests":total,"release_tests":release_total,"demo":True}
     run([MOON,"build","api","--release","--target","js","--frozen","--deny-warn"])
     print("Testing consumer of actual moon package",flush=True)
     data["consumer"]=package()

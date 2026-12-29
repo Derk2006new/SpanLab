@@ -11,71 +11,80 @@ pub(all) suberror StudyError {
 /// For 'axial', 'shear', 'moment', 'u', 'v' and 'rotation', index selects
 /// a member and x is the dimensional distance from its local start.
 /// right=true includes the force at a cut in the left free body.
+#derive(FromJson, ToJson)
 pub(all) struct Probe {
   name : String
   kind : String
   index : Int32
   x : Double
   right : Bool
-} derive(FromJson, ToJson)
+}
 
 ///|
+#derive(FromJson, ToJson)
 pub(all) struct Case {
   name : String
   load : @frame.Load
-} derive(FromJson, ToJson)
+}
 
 ///|
 /// The signed coefficient for the load case named by source.
+#derive(FromJson, ToJson)
 pub(all) struct Factor {
   source : String
   scale : Double
-} derive(FromJson, ToJson)
+}
 
 ///|
+#derive(FromJson, ToJson)
 pub(all) struct Combination {
   name : String
   factors : Array[Factor]
-} derive(FromJson, ToJson)
+}
 
 ///|
 /// The governing row and its name. Ties keep the first requested row.
+#derive(ToJson)
 pub(all) struct Control {
   name : String
   index : Int32
   value : Double
-} derive(ToJson)
+}
 
 ///|
 /// values[row][column] has the units of probes[column]. Each row is a
 /// simultaneous solution. Independent column extremes need not coexist.
+#derive(ToJson)
 pub(all) struct Envelope {
   names : Array[String]
   probes : Array[Probe]
   values : Array[Array[Double]]
   minima : Array[Control]
   maxima : Array[Control]
-} derive(ToJson)
+}
 
 ///|
 /// The member is traversed b -> a if reverse is true.
+#derive(FromJson, ToJson)
 pub(all) struct Leg {
   bar : Int32
   reverse : Bool
-} derive(FromJson, ToJson)
+}
 
 ///|
 /// Distance behind the lead axle, and a positive multiplier of the
 /// specified global load vector (by default the downward unit force).
+#derive(FromJson, ToJson)
 pub(all) struct Axle {
   offset : Double
   weight : Double
-} derive(FromJson, ToJson)
+}
 
 ///|
 /// On the open interval x0 < x < x1 write t = 2*(x-x0)/(x1-x0)-1.
 /// Then response = c0 + c1*t + c2*t^2 + c3*t^3. Centering and scaling
 /// keep narrow wheel spacings and long routes on the same footing.
+#derive(ToJson)
 pub(all) struct Cubic {
   x0 : Double
   x1 : Double
@@ -83,31 +92,34 @@ pub(all) struct Cubic {
   c1 : Double
   c2 : Double
   c3 : Double
-} derive(ToJson)
+}
 
 ///|
 /// side is "at" for an attained value, "before" or "after" for a
 /// one-sided limit in the direction of vehicle travel.
+#derive(ToJson)
 pub(all) struct Peak {
   position : Double
   value : Double
   side : String
-} derive(ToJson)
+}
 
 ///|
 /// There is one more event value than polynomial pieces. Retaining event
 /// values independently distinguishes a jump from a very steep slope.
+#derive(ToJson)
 pub(all) struct Track {
   minimum : Peak
   maximum : Peak
   pieces : Array[Cubic]
   values : Array[Double]
   integral : Double
-} derive(ToJson)
+}
 
 ///|
 /// length is the route length, finish the lead-axle position at last exit.
 /// events and all track coordinates use distance, not elapsed time.
+#derive(ToJson)
 pub(all) struct Passage {
   length : Double
   finish : Double
@@ -115,7 +127,7 @@ pub(all) struct Passage {
   baseline : Array[Double]
   events : Array[Double]
   tracks : Array[Track]
-} derive(ToJson)
+}
 
 ///|
 fn finite(v : Double) -> Bool {

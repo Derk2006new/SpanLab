@@ -2,6 +2,7 @@
 /// Per-member energies are indexed by bar. Work terms use final force
 /// dotted with final displacement, with no ramp factor. For a linear
 /// solution W_ext - W_initial = 2 * strain_energy, including springs.
+#derive(ToJson)
 pub(all) struct WorkBalance {
   axial_energy : Array[Double]
   bending_energy : Array[Double]
@@ -14,7 +15,7 @@ pub(all) struct WorkBalance {
   initial_strain_work : Double
   defect : Double
   relative_defect : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend WorkBalance with ToJson::{to_json}

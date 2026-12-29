@@ -1,21 +1,23 @@
 ///|
 /// A family of responses on the same mesh and modal basis.
+#derive(ToJson)
 pub(all) struct Summary {
   speed : Double
   samples : Int32
   exit_time : Double
   indicators : Array[Indicator]
-} derive(ToJson)
+}
 
 ///|
 pub extend Summary with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Survey {
   runs : Array[Summary]
   governing : Array[Int32]
   frequencies_hz : Array[Double]
-} derive(ToJson)
+}
 
 ///|
 pub extend Survey with ToJson::{to_json}
@@ -74,12 +76,13 @@ pub fn Bridge::scan(self : Bridge, runs : Array[Run]) -> Survey raise Error {
 /// For a fixed spatial model, compare successive time grids by re-running
 /// the passage. The modal static defect compares retained modes against the
 /// full finite-element response and is independent of this peak check.
+#derive(ToJson)
 pub(all) struct PeakCheck {
   coarse : Summary
   fine : Summary
   max_change : Array[Double]
   peak_time_change : Array[Double]
-} derive(ToJson)
+}
 
 ///|
 pub extend PeakCheck with ToJson::{to_json}

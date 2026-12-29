@@ -8,13 +8,14 @@ pub(all) suberror RefinementError {
 ///|
 /// The first N nodes have exactly the same DOFs as the original mesh.
 /// Children use the same orientation and physical units as their parent.
+#derive(ToJson)
 pub(all) struct Segment {
   child : Int32
   parent : Int32
   left : Double
   right : Double
   length : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Segment with ToJson::{to_json}

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "Derk2006new/spanlab/dynamics"
 
 import {
@@ -23,22 +23,25 @@ pub(all) suberror DynamicError {
 }
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Excitation {
   dof : Int32
   values : Array[Double]
-} derive(ToJson, @json.FromJson)
-pub fn Excitation::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Excitation::to_json(Self) -> Json
+}
+pub fn Excitation::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Excitation::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Harmonic {
   frequency_hz : Double
   real : Array[Double]
   imag : Array[Double]
   amplitudes : Array[Double]
   phases : Array[Double]
-} derive(ToJson)
-pub fn Harmonic::to_json(Self) -> Json
+}
+pub fn Harmonic::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct History {
   time : Array[Double]
   traces : Array[Trace]
@@ -47,9 +50,10 @@ pub(all) struct History {
   work : Array[Double]
   dissipated : Array[Double]
   max_balance_error : Double
-} derive(ToJson)
-pub fn History::to_json(Self) -> Json
+}
+pub fn History::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct HistoryInput {
   dt : Double
   alpha : Double
@@ -58,10 +62,11 @@ pub(all) struct HistoryInput {
   base_x : Array[Double]
   base_y : Array[Double]
   probes : Array[Int32]
-} derive(ToJson, @json.FromJson)
-pub fn HistoryInput::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn HistoryInput::to_json(Self) -> Json
+}
+pub fn HistoryInput::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn HistoryInput::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Mode {
   frequency_hz : Double
   omega : Double
@@ -74,9 +79,10 @@ pub(all) struct Mode {
   cumulative_x : Double
   cumulative_y : Double
   residual : Double
-} derive(ToJson)
-pub fn Mode::to_json(Self) -> Json
+}
+pub fn Mode::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Peak {
   period : Double
   displacement : Double
@@ -87,32 +93,32 @@ pub(all) struct Peak {
   displacement_time : Double
   velocity_time : Double
   acceleration_time : Double
-} derive(ToJson)
-pub fn Peak::to_json(Self) -> Json
+}
+pub fn Peak::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct SpectrumInput {
   dt : Double
   acceleration : Array[Double]
   periods : Array[Double]
   damping : Double
   subdivisions : Int32
-} derive(ToJson, @json.FromJson)
-pub fn SpectrumInput::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn SpectrumInput::to_json(Self) -> Json
+}
+pub fn SpectrumInput::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SpectrumInput::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct SweepInput {
   frequencies_hz : Array[Double]
   alpha : Double
   beta : Double
   loads : Array[@frame.Nodal]
   probes : Array[Int32]
-} derive(ToJson, @json.FromJson)
-pub fn SweepInput::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn SweepInput::to_json(Self) -> Json
-
-pub struct System {
-  // private fields
 }
+pub fn SweepInput::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SweepInput::to_json(Self) -> @json.Json
+
+type System
 pub fn System::condensed_dofs(Self) -> Array[Int32]
 pub fn System::dimension(Self) -> Int32
 pub fn System::harmonic(Self, SweepInput) -> Array[Harmonic] raise
@@ -121,14 +127,15 @@ pub fn System::history(Self, HistoryInput) -> History raise
 pub fn System::modes(Self, Int32) -> Array[Mode] raise
 pub fn System::total_mass(Self) -> (Double, Double)
 
+#derive(@json.ToJson)
 pub(all) struct Trace {
   dof : Int32
   displacement : Array[Double]
   velocity : Array[Double]
   acceleration : Array[Double]
   absolute_acceleration : Array[Double]
-} derive(ToJson)
-pub fn Trace::to_json(Self) -> Json
+}
+pub fn Trace::to_json(Self) -> @json.Json
 
 // Type aliases
 

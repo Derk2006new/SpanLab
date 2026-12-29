@@ -1,9 +1,10 @@
 ///|
+#derive(FromJson, ToJson)
 pub(all) struct Reading {
   name : String
   value : Double
   sigma : Double
-} derive(FromJson, ToJson)
+}
 
 ///|
 pub extend Reading with ToJson::{to_json}
@@ -12,16 +13,18 @@ pub extend Reading with ToJson::{to_json}
 pub extend Reading with @json.FromJson::{from_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Estimate {
   name : String
   scale : Double
   standard_error : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Estimate with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Diagnostic {
   name : String
   measured : Double
@@ -30,12 +33,13 @@ pub(all) struct Diagnostic {
   standardized : Double
   leverage : Double
   deleted_prediction : Double?
-} derive(ToJson)
+}
 
 ///|
 pub extend Diagnostic with ToJson::{to_json}
 
 ///|
+#derive(ToJson)
 pub(all) struct Fit {
   estimates : Array[Estimate]
   sensors : Array[Diagnostic]
@@ -44,7 +48,7 @@ pub(all) struct Fit {
   chi_square : Double
   degrees_of_freedom : Int32
   scaled_min_pivot : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Fit with ToJson::{to_json}
@@ -53,12 +57,12 @@ pub extend Fit with ToJson::{to_json}
 /// The baseline includes the prescribed displacement field exactly once.
 /// Each column of the signature matrix contains response *increments*
 /// relative to the settlement-only solution.
-pub struct Instrumentation {
-  priv cases : Array[@study.Case]
-  priv sensors : Array[@study.Probe]
-  priv known : @frame.Load
-  priv origin : Array[Double]
-  priv signatures : Array[Array[Double]]
+struct Instrumentation {
+  cases : Array[@study.Case]
+  sensors : Array[@study.Probe]
+  known : @frame.Load
+  origin : Array[Double]
+  signatures : Array[Array[Double]]
 }
 
 ///|

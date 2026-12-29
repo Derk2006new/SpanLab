@@ -2,6 +2,7 @@
 /// Error of two displacement histories on a common time domain.
 /// RMS and correlation are continuous-time integrals of cubic Hermite
 /// interpolants. No sample count or time-step weighting is implicit.
+#derive(ToJson)
 pub(all) struct Difference {
   dof : Int32
   rms_previous : Double
@@ -12,7 +13,7 @@ pub(all) struct Difference {
   change_in_peak : Double
   change_in_arrival : Double
   static_peak_change : Double
-} derive(ToJson)
+}
 
 ///|
 pub extend Difference with ToJson::{to_json}

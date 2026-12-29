@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "Derk2006new/spanlab/frame"
 
 import {
@@ -38,6 +38,7 @@ pub(all) suberror FrameError {
 }
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Line {
   bar : Int32
   x0 : Double
@@ -46,19 +47,21 @@ pub(all) struct Line {
   qx1 : Double
   qy0 : Double
   qy1 : Double
-} derive(ToJson, @json.FromJson)
-pub fn Line::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Line::to_json(Self) -> Json
+}
+pub fn Line::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Line::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Load {
   nodal : Array[Nodal]
   points : Array[Point]
   lines : Array[Line]
   strains : Array[Strain]
-} derive(ToJson, @json.FromJson)
-pub fn Load::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Load::to_json(Self) -> Json
+}
+pub fn Load::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Load::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Member {
   a : Int32
   b : Int32
@@ -69,19 +72,21 @@ pub(all) struct Member {
   truss : Bool
   release_a : Bool
   release_b : Bool
-} derive(ToJson, @json.FromJson)
-pub fn Member::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Member::to_json(Self) -> Json
+}
+pub fn Member::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Member::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Model {
   nodes : Array[Node]
   members : Array[Member]
   supports : Array[Support]
   springs : Array[Spring]
-} derive(ToJson, @json.FromJson)
-pub fn Model::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Model::to_json(Self) -> Json
+}
+pub fn Model::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Model::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Motion {
   x : Double
   u : Double
@@ -89,32 +94,36 @@ pub(all) struct Motion {
   rotation : Double
   dx : Double
   dy : Double
-} derive(ToJson)
-pub fn Motion::to_json(Self) -> Json
+}
+pub fn Motion::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Nodal {
   dof : Int32
   value : Double
-} derive(ToJson, @json.FromJson)
-pub fn Nodal::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Nodal::to_json(Self) -> Json
+}
+pub fn Nodal::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Nodal::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Node {
   x : Double
   y : Double
-} derive(ToJson, @json.FromJson)
-pub fn Node::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Node::to_json(Self) -> Json
+}
+pub fn Node::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Node::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Point {
   bar : Int32
   x : Double
   px : Double
   py : Double
-} derive(ToJson, @json.FromJson)
-pub fn Point::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Point::to_json(Self) -> Json
+}
+pub fn Point::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Point::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Section {
   axial : Double
   shear : Double
@@ -122,9 +131,10 @@ pub(all) struct Section {
   u : Double
   v : Double
   rotation : Double
-} derive(ToJson)
-pub fn Section::to_json(Self) -> Json
+}
+pub fn Section::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Solution {
   displacements : Array[Double]
   reactions : Array[Double]
@@ -132,36 +142,40 @@ pub(all) struct Solution {
   local_displacements : Array[Array[Double]]
   residual : Double
   balance : Array[Double]
-} derive(ToJson)
-pub fn Solution::to_json(Self) -> Json
+}
+pub fn Solution::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Spring {
   dof : Int32
   k : Double
-} derive(ToJson, @json.FromJson)
-pub fn Spring::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Spring::to_json(Self) -> Json
+}
+pub fn Spring::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Spring::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Station {
   x : Double
   right : Bool
   value : Section
-} derive(ToJson)
-pub fn Station::to_json(Self) -> Json
+}
+pub fn Station::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Strain {
   bar : Int32
   value : Double
-} derive(ToJson, @json.FromJson)
-pub fn Strain::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Strain::to_json(Self) -> Json
+}
+pub fn Strain::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Strain::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Support {
   dof : Int32
   value : Double
-} derive(ToJson, @json.FromJson)
-pub fn Support::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Support::to_json(Self) -> Json
+}
+pub fn Support::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Support::to_json(Self) -> @json.Json
 
 pub struct System {
   stiffness : Array[Double]
@@ -172,6 +186,7 @@ pub fn System::equivalent_load(Self, Load) -> Array[Double] raise
 pub fn System::min_pivot(Self) -> Double
 pub fn System::solve(Self, Load) -> Solution raise
 
+#derive(@json.ToJson)
 pub(all) struct WorkBalance {
   axial_energy : Array[Double]
   bending_energy : Array[Double]
@@ -184,8 +199,8 @@ pub(all) struct WorkBalance {
   initial_strain_work : Double
   defect : Double
   relative_defect : Double
-} derive(ToJson)
-pub fn WorkBalance::to_json(Self) -> Json
+}
+pub fn WorkBalance::to_json(Self) -> @json.Json
 
 // Type aliases
 

@@ -2,8 +2,9 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,7 +61,8 @@ def check(page, path, out):
     page.click("#apply")
     require(page.is_visible("#editorError"),"duplicate keys accepted")
     page.set_input_files("#file",ROOT/"examples"/"cantilever.json")
-    page.wait_for_function("document.querySelector('#source').value.includes('members')")
+    # Use Playwright's locator assertion, not JS string evaluation under CSP.
+    expect(page.locator("#source")).to_have_value(re.compile(r'"members"\s*:'))
     page.click("#apply")
     require("1.0667" in page.inner_text("#metrics"),"imported cantilever")
     examples=sorted(p.stem for p in (ROOT/"examples").glob("*.json"))

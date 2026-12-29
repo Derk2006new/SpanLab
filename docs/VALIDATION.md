@@ -1,4 +1,10 @@
-# SpanLab 0.1.0 本地复验记录
+# SpanLab 复验记录
+
+## 0.1.1（RC3 兼容修复）
+
+2026-12-29：固定 moonc 1.0.0-rc3+59b6157b9，迁移四个抽象类型、JS 导出和 JSON 深度限制，更新生成接口。原 RC3 提交的 [公开 CI](https://github.com/Derk2006new/SpanLab/actions/runs/52515724900) 全绿；本地三后端 debug/release 各 55 项，独立数值对照 24,570 项、22 个离线浏览器示例全部通过。使用 `python tools/verify.py --browser` 可完整复验。
+
+## 0.1.0（历史记录）
 
 记录日期为 2026 年 12 月 17 日。Windows x64，MoonBit 工具 moon 0.1.20261021，Node.js 24.24.0，Python 3.13.7。入口为 `python tools/verify.py --browser`。
 
